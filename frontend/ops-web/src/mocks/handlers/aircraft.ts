@@ -16,6 +16,11 @@ export const aircraftHandlers = [
     return HttpResponse.json(result);
   }),
 
+  // GET /platform/v1/aircraft
+  http.get('/platform/v1/aircraft', () => {
+    return HttpResponse.json(aircraftStore);
+  }),
+
   // GET /api/aircraft/:id
   http.get('/api/aircraft/:id', ({ params }) => {
     const ac = aircraftStore.find((a) => a.id === params.id);

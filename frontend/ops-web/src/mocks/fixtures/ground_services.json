@@ -1,0 +1,93 @@
+{
+  "KJFK": [
+    {
+      "flight_id": "flt-001",
+      "flight_number": "TA100",
+      "gate_label": "B12",
+      "tail_number": "N101TA",
+      "std": "2026-04-21T06:00:00Z",
+      "services": [
+        { "type": "FUEL",        "label": "Fueling",         "status": "COMPLETE",     "provider": "Air BP" },
+        { "type": "CATERING",    "label": "Catering",        "status": "IN_PROGRESS",  "provider": "LSG Sky Chefs",               "eta_utc": "2026-04-21T05:50:00Z" },
+        { "type": "CLEANING",    "label": "Cabin Cleaning",  "status": "COMPLETE",     "provider": "ABM Aviation" },
+        { "type": "PUSHBACK",    "label": "Pushback Crew",   "status": "PENDING",      "provider": "Swissport" },
+        { "type": "BAGGAGE_IN",  "label": "Baggage Unload",  "status": "COMPLETE",     "provider": "Swissport" },
+        { "type": "BAGGAGE_OUT", "label": "Baggage Load",    "status": "IN_PROGRESS",  "provider": "Swissport",                   "eta_utc": "2026-04-21T05:55:00Z" },
+        { "type": "WATER",       "label": "Potable Water",   "status": "COMPLETE",     "provider": "ABM Aviation" },
+        { "type": "LAVATORY",    "label": "Lavatory Service","status": "COMPLETE",     "provider": "ABM Aviation" }
+      ]
+    },
+    {
+      "flight_id": "flt-inbound-c3",
+      "flight_number": "TA201",
+      "gate_label": "C3",
+      "tail_number": "N102TA",
+      "std": "2026-04-21T07:15:00Z",
+      "services": [
+        { "type": "FUEL",        "label": "Fueling",         "status": "DELAYED",      "provider": "Air BP",                      "eta_utc": "2026-04-21T07:30:00Z" },
+        { "type": "CATERING",    "label": "Catering",        "status": "PENDING",      "provider": "LSG Sky Chefs" },
+        { "type": "CLEANING",    "label": "Cabin Cleaning",  "status": "PENDING",      "provider": "ABM Aviation" },
+        { "type": "DEICING",     "label": "De-icing",        "status": "NO_SHOW",      "provider": "Integrated Deicing Services" },
+        { "type": "BAGGAGE_IN",  "label": "Baggage Unload",  "status": "PENDING",      "provider": "Swissport" },
+        { "type": "BAGGAGE_OUT", "label": "Baggage Load",    "status": "PENDING",      "provider": "Swissport" },
+        { "type": "WATER",       "label": "Potable Water",   "status": "PENDING",      "provider": "ABM Aviation" },
+        { "type": "LAVATORY",    "label": "Lavatory Service","status": "PENDING",      "provider": "ABM Aviation" }
+      ]
+    }
+  ],
+  "KORD": [
+    {
+      "flight_id": "flt-003",
+      "flight_number": "TA102",
+      "gate_label": "H7",
+      "tail_number": "N103TA",
+      "std": "2026-04-21T08:00:00Z",
+      "services": [
+        { "type": "FUEL",        "label": "Fueling",         "status": "COMPLETE",     "provider": "World Fuel Services" },
+        { "type": "CATERING",    "label": "Catering",        "status": "COMPLETE",     "provider": "Do & Co" },
+        { "type": "CLEANING",    "label": "Cabin Cleaning",  "status": "IN_PROGRESS",  "provider": "Prospect Airport Services",   "eta_utc": "2026-04-21T07:45:00Z" },
+        { "type": "PUSHBACK",    "label": "Pushback Crew",   "status": "PENDING",      "provider": "Menzies Aviation" },
+        { "type": "BAGGAGE_IN",  "label": "Baggage Unload",  "status": "COMPLETE",     "provider": "Menzies Aviation" },
+        { "type": "BAGGAGE_OUT", "label": "Baggage Load",    "status": "PENDING",      "provider": "Menzies Aviation" },
+        { "type": "WATER",       "label": "Potable Water",   "status": "COMPLETE",     "provider": "Prospect Airport Services" },
+        { "type": "LAVATORY",    "label": "Lavatory Service","status": "COMPLETE",     "provider": "Prospect Airport Services" }
+      ]
+    },
+    {
+      "flight_id": "flt-inbound-k1",
+      "flight_number": "TA305",
+      "gate_label": "K1",
+      "tail_number": "N104TA",
+      "std": "2026-04-21T09:30:00Z",
+      "services": [
+        { "type": "FUEL",        "label": "Fueling",         "status": "IN_PROGRESS",  "provider": "World Fuel Services",         "eta_utc": "2026-04-21T09:00:00Z" },
+        { "type": "CATERING",    "label": "Catering",        "status": "DELAYED",      "provider": "Do & Co",                     "eta_utc": "2026-04-21T09:20:00Z" },
+        { "type": "CLEANING",    "label": "Cabin Cleaning",  "status": "IN_PROGRESS",  "provider": "Prospect Airport Services" },
+        { "type": "PUSHBACK",    "label": "Pushback Crew",   "status": "PENDING",      "provider": "Menzies Aviation" },
+        { "type": "BAGGAGE_IN",  "label": "Baggage Unload",  "status": "COMPLETE",     "provider": "Menzies Aviation" },
+        { "type": "BAGGAGE_OUT", "label": "Baggage Load",    "status": "IN_PROGRESS",  "provider": "Menzies Aviation" },
+        { "type": "WATER",       "label": "Potable Water",   "status": "COMPLETE",     "provider": "Prospect Airport Services" },
+        { "type": "LAVATORY",    "label": "Lavatory Service","status": "NO_SHOW",      "provider": "Prospect Airport Services" }
+      ]
+    }
+  ],
+  "KLAX": [
+    {
+      "flight_id": "flt-005",
+      "flight_number": "TA104",
+      "gate_label": "T4-A3",
+      "tail_number": "N105TA",
+      "std": "2026-04-21T10:00:00Z",
+      "services": [
+        { "type": "FUEL",        "label": "Fueling",         "status": "COMPLETE",     "provider": "Avfuel" },
+        { "type": "CATERING",    "label": "Catering",        "status": "COMPLETE",     "provider": "Gate Gourmet" },
+        { "type": "CLEANING",    "label": "Cabin Cleaning",  "status": "COMPLETE",     "provider": "Huntleigh" },
+        { "type": "PUSHBACK",    "label": "Pushback Crew",   "status": "COMPLETE",     "provider": "dnata" },
+        { "type": "BAGGAGE_IN",  "label": "Baggage Unload",  "status": "COMPLETE",     "provider": "dnata" },
+        { "type": "BAGGAGE_OUT", "label": "Baggage Load",    "status": "COMPLETE",     "provider": "dnata" },
+        { "type": "WATER",       "label": "Potable Water",   "status": "COMPLETE",     "provider": "Huntleigh" },
+        { "type": "LAVATORY",    "label": "Lavatory Service","status": "COMPLETE",     "provider": "Huntleigh" }
+      ]
+    }
+  ]
+}

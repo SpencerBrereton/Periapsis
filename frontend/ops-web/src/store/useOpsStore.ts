@@ -16,6 +16,7 @@ interface OpsUIState {
 
   // ── UI panels ────────────────────────────────────────────────
   sidebarOpen: boolean;
+  alertCenterOpen: boolean;
   activeModule: 'dispatch' | 'crew' | 'maintenance' | 'ops' | null;
 
   // ── Actions ──────────────────────────────────────────────────
@@ -26,6 +27,7 @@ interface OpsUIState {
 
   setActiveAlerts: (alerts: Alert[]) => void;
   acknowledgeAlert: (id: string) => void;
+  snoozeAlert: (id: string, snoozeUntil: string) => void;
   addAlert: (alert: Alert) => void;
 
   setAgentStates: (agents: AgentState[]) => void;
@@ -33,6 +35,8 @@ interface OpsUIState {
 
   setSidebarOpen: (open: boolean) => void;
   toggleSidebar: () => void;
+  setAlertCenterOpen: (open: boolean) => void;
+  toggleAlertCenter: () => void;
   setActiveModule: (module: OpsUIState['activeModule']) => void;
 
   clearSelection: () => void;
@@ -49,6 +53,7 @@ export const useOpsStore = create<OpsUIState>()(
       activeAlerts: [],
       agentStates: [],
       sidebarOpen: true,
+      alertCenterOpen: false,
       activeModule: 'dispatch',
 
       // ── Selection actions ─────────────────────────────────────
@@ -63,11 +68,21 @@ export const useOpsStore = create<OpsUIState>()(
         set(
           (state) => ({
             activeAlerts: state.activeAlerts.map((a) =>
-              a.id === id ? { ...a, acknowledged: true } : a
+              a.id === id ? { ...a, status: 'ACKNOWLEDGED' } : a
             ),
           }),
           false,
           'acknowledgeAlert'
+        ),
+      snoozeAlert: (id, snoozeUntil) =>
+        set(
+          (state) => ({
+            activeAlerts: state.activeAlerts.map((a) =>
+              a.id === id ? { ...a, status: 'SNOOZED', snooze_until: snoozeUntil } : a
+            ),
+          }),
+          false,
+          'snoozeAlert'
         ),
       addAlert: (alert) =>
         set(
@@ -90,6 +105,8 @@ export const useOpsStore = create<OpsUIState>()(
       // ── UI actions ────────────────────────────────────────────
       setSidebarOpen: (open) => set({ sidebarOpen: open }, false, 'setSidebarOpen'),
       toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen }), false, 'toggleSidebar'),
+      setAlertCenterOpen: (open) => set({ alertCenterOpen: open }, false, 'setAlertCenterOpen'),
+      toggleAlertCenter: () => set((state) => ({ alertCenterOpen: !state.alertCenterOpen }), false, 'toggleAlertCenter'),
       setActiveModule: (module) => set({ activeModule: module }, false, 'setActiveModule'),
 
       clearSelection: () =>

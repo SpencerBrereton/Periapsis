@@ -5,16 +5,17 @@ const MOCK_USER = {
   id: 'usr-001',
   email: 'dispatcher@test.com',
   role: 'DISPATCHER',
-  operator_id: 'op-001',
+  operator_id: 'test-operator',
+  display_name: 'Alex Rivera',
 };
 
 export const authHandlers = [
-  // POST /api/auth/token — exchange credentials for JWT
-  http.post('/api/auth/token', async ({ request }) => {
+  // POST /auth/token — exchange credentials for JWT
+  http.post('/auth/token', async ({ request }) => {
     const body = (await request.json()) as { email: string; password: string };
     if (body.email && body.password) {
       return HttpResponse.json({
-        access_token: 'mock.jwt.access_token',
+        access_token: 'mock.jwt.test_token',
         token_type: 'Bearer',
         expires_in: 3600,
         user: MOCK_USER,
@@ -23,18 +24,9 @@ export const authHandlers = [
     return HttpResponse.json({ error: 'invalid_credentials' }, { status: 401 });
   }),
 
-  // GET /api/auth/me — return current user from token
-  http.get('/api/auth/me', () => {
+  // GET /auth/me — return current user from token
+  http.get('/auth/me', () => {
     return HttpResponse.json(MOCK_USER);
-  }),
-
-  // POST /api/auth/refresh
-  http.post('/api/auth/refresh', () => {
-    return HttpResponse.json({
-      access_token: 'mock.jwt.refreshed_token',
-      token_type: 'Bearer',
-      expires_in: 3600,
-    });
   }),
 
   // POST /api/auth/logout

@@ -4,10 +4,30 @@
     "name": "Dispatcher",
     "domain": "Flight Dispatch",
     "authority_mode": "AGENTIC",
-    "status": "ACTIVE",
+    "status": "AWAITING_APPROVAL",
     "last_action_utc": "2026-04-22T05:47:00Z",
-    "last_action": "Reviewed fuel load for TA102; proposed +200lb uplift.",
-    "pending_approvals": 1
+    "last_action": "Proposed reroute for TA102 due to thunderstorms.",
+    "pending_approvals": 1,
+    "current_task": {
+      "description": "Conflict resolution for TA102 routing in ZKC airspace.",
+      "authority_mode": "AGENTIC",
+      "start_time": "2026-04-22T05:40:00Z",
+      "affected_entities": ["TA102", "ZKC"]
+    },
+    "proposal": {
+      "id": "prop-123",
+      "header": "Reroute TA102 via IRK-BQS-J24",
+      "summary": "Divert flight TA102 around active thunderstorm cell cell_442. Adds 8 minutes ETE and 400lb fuel burn.",
+      "affected_entities": ["TA102", "N103TA"],
+      "rationale": "Safety breach likely if current track maintained. Storm cell is vertical growth > 45k ft.",
+      "alternatives": ["Hold at BQS (15 min delay)", "Climb to FL410 (requires weight reduction)"],
+      "constraint_check_results": [
+        { "rule": "FUEL_RESERVE", "passed": true },
+        { "rule": "AIRSPACE_ENTRY", "passed": true },
+        { "rule": "MEETING_ETD", "passed": false, "message": "Arrives 8 min late" }
+      ],
+      "expires_at": "2026-04-22T06:15:00Z"
+    }
   },
   {
     "id": "agent-crew-scheduler",
@@ -17,7 +37,13 @@
     "status": "ACTIVE",
     "last_action_utc": "2026-04-22T05:30:00Z",
     "last_action": "Detected FDP limit risk for cr-010 (Yuki Tanaka) on TA104. Proposed reassignment.",
-    "pending_approvals": 2
+    "pending_approvals": 2,
+    "current_task": {
+      "description": "Monitoring crew duty limits for TA104-106 sequence.",
+      "authority_mode": "AGENTIC",
+      "start_time": "2026-04-22T05:25:00Z",
+      "affected_entities": ["cr-010", "TA104"]
+    }
   },
   {
     "id": "agent-flight-planner",
@@ -41,7 +67,7 @@
   },
   {
     "id": "agent-mcc",
-    "name": "MCC Agent",
+    "name": "MCC",
     "domain": "Airworthiness",
     "authority_mode": "ADVISORY",
     "status": "ACTIVE",
