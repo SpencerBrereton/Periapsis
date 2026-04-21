@@ -1,0 +1,62 @@
+[
+  {
+    "id": "agent-dispatcher",
+    "name": "Dispatcher",
+    "domain": "Flight Dispatch",
+    "authority_mode": "AGENTIC",
+    "status": "ACTIVE",
+    "last_action_utc": "2026-04-22T05:47:00Z",
+    "last_action": "Reviewed fuel load for TA102; proposed +200lb uplift.",
+    "pending_approvals": 1
+  },
+  {
+    "id": "agent-crew-scheduler",
+    "name": "Crew Scheduler",
+    "domain": "Crew Scheduling",
+    "authority_mode": "AGENTIC",
+    "status": "ACTIVE",
+    "last_action_utc": "2026-04-22T05:30:00Z",
+    "last_action": "Detected FDP limit risk for cr-010 (Yuki Tanaka) on TA104. Proposed reassignment.",
+    "pending_approvals": 2
+  },
+  {
+    "id": "agent-flight-planner",
+    "name": "Flight Planner",
+    "domain": "Route & Fuel",
+    "authority_mode": "ADVISORY",
+    "status": "ACTIVE",
+    "last_action_utc": "2026-04-22T05:15:00Z",
+    "last_action": "Filed alternate KSFO for TA100 due to SIGMET over Rockies.",
+    "pending_approvals": 0
+  },
+  {
+    "id": "agent-ops-coordinator",
+    "name": "Ops Coordinator",
+    "domain": "Ground Operations",
+    "authority_mode": "AGENTIC",
+    "status": "IDLE",
+    "last_action_utc": "2026-04-22T04:58:00Z",
+    "last_action": "Reassigned gate B14 to N103TA for TA003 turn.",
+    "pending_approvals": 0
+  },
+  {
+    "id": "agent-mcc",
+    "name": "MCC Agent",
+    "domain": "Airworthiness",
+    "authority_mode": "ADVISORY",
+    "status": "ACTIVE",
+    "last_action_utc": "2026-04-22T05:55:00Z",
+    "last_action": "AOG confirmed for N107TA. ETR 14:00Z. No MEL relief available.",
+    "pending_approvals": 0
+  },
+  {
+    "id": "agent-notam-analyst",
+    "name": "NOTAM Analyst",
+    "domain": "Airspace & Restrictions",
+    "authority_mode": "ADVISORY",
+    "status": "ACTIVE",
+    "last_action_utc": "2026-04-22T05:10:00Z",
+    "last_action": "Flagged TFR ntm-003 as HIGH priority — impacts TA117 LAX arrival.",
+    "pending_approvals": 0
+  }
+]

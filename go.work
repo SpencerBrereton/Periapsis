@@ -1,0 +1,9 @@
+go 1.22
+
+use (
+	./services/acars-ingest
+	./services/notam-ingest
+	./services/tfms-ingest
+	./services/weather-ingest
+	./libs/observability/go
+)

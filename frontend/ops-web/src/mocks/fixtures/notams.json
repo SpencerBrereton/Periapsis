@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ntm-001",
+    "notam_number": "KFDC 6/2451",
+    "airport": "KJFK",
+    "category": "AIRSPACE",
+    "priority": "HIGH",
+    "effective_from": "2026-04-22T04:00:00Z",
+    "effective_to": "2026-04-22T20:00:00Z",
+    "raw_text": "KJFK ILS RWY 31L U/S DUE TO MAINTENANCE. EXPECT ILS RWY 13R IN USE.",
+    "plain_english": "ILS for Runway 31L is out of service at JFK. Runway 13R ILS in use.",
+    "flagged": true
+  },
+  {
+    "id": "ntm-002",
+    "notam_number": "KORD 2/1187",
+    "airport": "KORD",
+    "category": "OBSTACLE",
+    "priority": "MEDIUM",
+    "effective_from": "2026-04-21T00:00:00Z",
+    "effective_to": "2026-04-30T23:59:00Z",
+    "raw_text": "KORD TWY B CLSD BTN TWY B2 AND TWY B4 DUE WIP.",
+    "plain_english": "Taxiway B closed between B2 and B4 at ORD due to work in progress.",
+    "flagged": false
+  },
+  {
+    "id": "ntm-003",
+    "notam_number": "FDC 4/0921",
+    "airport": "KLAX",
+    "category": "TFR",
+    "priority": "HIGH",
+    "effective_from": "2026-04-22T18:00:00Z",
+    "effective_to": "2026-04-22T23:00:00Z",
+    "raw_text": "VIP MOVEMENT TFR SFC-5000FT WITHIN 10NM OF LAX.",
+    "plain_english": "TFR active around LAX SFC to 5000ft within 10nm due to VIP movement.",
+    "flagged": true
+  },
+  {
+    "id": "ntm-004",
+    "notam_number": "KMIA 3/0044",
+    "airport": "KMIA",
+    "category": "LIGHTING",
+    "priority": "LOW",
+    "effective_from": "2026-04-22T01:00:00Z",
+    "effective_to": "2026-04-23T06:00:00Z",
+    "raw_text": "KMIA APCH LGT RWY 08L PAPI U/S.",
+    "plain_english": "PAPI approach lighting for Runway 08L at MIA is unserviceable.",
+    "flagged": false
+  },
+  {
+    "id": "ntm-005",
+    "notam_number": "KDEN 1/0823",
+    "airport": "KDEN",
+    "category": "RUNWAY",
+    "priority": "MEDIUM",
+    "effective_from": "2026-04-22T06:00:00Z",
+    "effective_to": "2026-04-22T14:00:00Z",
+    "raw_text": "KDEN RWY 16R/34L CLSD DUE TO SNOW REMOVAL.",
+    "plain_english": "Runway 16R/34L closed at DEN for snow removal operations.",
+    "flagged": false
+  }
+]

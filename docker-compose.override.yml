@@ -1,0 +1,51 @@
+# Defines hot-reload volume mounts for Python services
+# We add them here using a dummy image since the Dockerfiles are not yet implemented.
+x-python-service: &python-service
+  image: python:3.11-slim
+  command: tail -f /dev/null
+  volumes:
+    - .:/app
+    - ./libs:/app/libs
+  working_dir: /app
+
+services:
+  identity:
+    <<: *python-service
+    volumes:
+      - ./services/identity:/app/services/identity
+      - ./libs:/app/libs
+  gateway:
+    <<: *python-service
+    volumes:
+      - ./services/gateway:/app/services/gateway
+      - ./libs:/app/libs
+  dispatch:
+    <<: *python-service
+    volumes:
+      - ./services/dispatch:/app/services/dispatch
+      - ./libs:/app/libs
+  crew:
+    <<: *python-service
+    volumes:
+      - ./services/crew:/app/services/crew
+      - ./libs:/app/libs
+  maintenance:
+    <<: *python-service
+    volumes:
+      - ./services/maintenance:/app/services/maintenance
+      - ./libs:/app/libs
+  ops:
+    <<: *python-service
+    volumes:
+      - ./services/ops:/app/services/ops
+      - ./libs:/app/libs
+  platform-api:
+    <<: *python-service
+    volumes:
+      - ./services/platform-api:/app/services/platform-api
+      - ./libs:/app/libs
+  hr-sync:
+    <<: *python-service
+    volumes:
+      - ./services/hr-sync:/app/services/hr-sync
+      - ./libs:/app/libs

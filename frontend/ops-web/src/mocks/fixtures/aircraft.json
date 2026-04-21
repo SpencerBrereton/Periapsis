@@ -1,0 +1,12 @@
+[
+  { "id": "ac-001", "tail_number": "N101TA", "type": "B737-800", "status": "SERVICEABLE", "base": "JFK", "active_mel_count": 0, "aog": false, "last_technical_release": "2026-04-21T18:00:00Z", "next_check_due": "2026-04-28T00:00:00Z" },
+  { "id": "ac-002", "tail_number": "N102TA", "type": "A320-200", "status": "SERVICEABLE", "base": "LAX", "active_mel_count": 1, "aog": false, "last_technical_release": "2026-04-21T14:00:00Z", "next_check_due": "2026-04-25T00:00:00Z" },
+  { "id": "ac-003", "tail_number": "N103TA", "type": "B737-800", "status": "SERVICEABLE", "base": "ORD", "active_mel_count": 0, "aog": false, "last_technical_release": "2026-04-21T20:00:00Z", "next_check_due": "2026-05-01T00:00:00Z" },
+  { "id": "ac-004", "tail_number": "N104TA", "type": "A320-200", "status": "SERVICEABLE_MEL", "base": "MIA", "active_mel_count": 2, "aog": false, "last_technical_release": "2026-04-20T10:00:00Z", "next_check_due": "2026-04-23T00:00:00Z" },
+  { "id": "ac-005", "tail_number": "N105TA", "type": "B737-800", "status": "SERVICEABLE", "base": "DFW", "active_mel_count": 0, "aog": false, "last_technical_release": "2026-04-21T22:00:00Z", "next_check_due": "2026-05-05T00:00:00Z" },
+  { "id": "ac-006", "tail_number": "N106TA", "type": "B737-800", "status": "SERVICEABLE", "base": "SEA", "active_mel_count": 0, "aog": false, "last_technical_release": "2026-04-21T16:00:00Z", "next_check_due": "2026-04-30T00:00:00Z" },
+  { "id": "ac-007", "tail_number": "N107TA", "type": "A320-200", "status": "UNSERVICEABLE_AOG", "base": "SFO", "active_mel_count": 0, "aog": true, "aog_reason": "Left engine bleed air fault — no MEL relief", "etr_utc": "2026-04-22T14:00:00Z", "last_technical_release": null, "next_check_due": null },
+  { "id": "ac-008", "tail_number": "N108TA", "type": "B737-800", "status": "SERVICEABLE", "base": "DEN", "active_mel_count": 1, "aog": false, "last_technical_release": "2026-04-21T08:00:00Z", "next_check_due": "2026-04-26T00:00:00Z" },
+  { "id": "ac-009", "tail_number": "N109TA", "type": "A320-200", "status": "IN_MAINTENANCE", "base": "BOS", "active_mel_count": 0, "aog": false, "maintenance_type": "C-Check", "etr_utc": "2026-04-24T06:00:00Z", "last_technical_release": null, "next_check_due": null },
+  { "id": "ac-010", "tail_number": "N110TA", "type": "B737-800", "status": "SERVICEABLE", "base": "ATL", "active_mel_count": 0, "aog": false, "last_technical_release": "2026-04-22T00:00:00Z", "next_check_due": "2026-05-03T00:00:00Z" }
+]

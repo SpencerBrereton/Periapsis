@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: timescale/timescaledb:latest-pg16
+    container_name: periapsis_postgres
+    environment:
+      POSTGRES_USER: periapsis_admin
+      POSTGRES_PASSWORD: periapsis_password
+      POSTGRES_DB: periapsis_platform
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  redis:
+    image: redis:7-alpine
+    container_name: periapsis_redis
+    ports:
+      - "6379:6379"
+
+  nats:
+    image: nats:2.10
+    container_name: periapsis_nats
+    command: ["-c", "/etc/nats/nats.conf"]
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    volumes:
+      - ./infra/nats/nats.conf:/etc/nats/nats.conf
+
+  localstack:
+    image: localstack/localstack
+    container_name: periapsis_localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - DEFAULT_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+    volumes:
+      - localstack_data:/var/lib/localstack
+      - "/var/run/docker.sock:/var/run/docker.sock"
+
+  mailhog:
+    image: mailhog/mailhog
+    container_name: periapsis_mailhog
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: periapsis_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@periapsis.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+volumes:
+  postgres_data:
+  localstack_data:
+  pgadmin_data:

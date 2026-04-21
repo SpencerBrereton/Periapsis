@@ -1,0 +1,74 @@
+[
+  {
+    "id": "alt-001",
+    "severity": "CRITICAL",
+    "type": "AOG",
+    "title": "AOG — N107TA",
+    "message": "N107TA is aircraft on ground at SFO. Left engine bleed air fault. No MEL relief. ETR 14:00Z. TA106 and TA117 affected.",
+    "entity_type": "aircraft",
+    "entity_id": "ac-007",
+    "created_utc": "2026-04-22T05:55:00Z",
+    "acknowledged": false,
+    "agent_id": "agent-mcc"
+  },
+  {
+    "id": "alt-002",
+    "severity": "HIGH",
+    "type": "CREW_LEGAL",
+    "title": "FDP Risk — Yuki Tanaka (TA104)",
+    "message": "FO cr-010 Yuki Tanaka has an expired type rating. Flight TA104 cannot be released until resolved.",
+    "entity_type": "crew",
+    "entity_id": "cr-010",
+    "created_utc": "2026-04-22T05:30:00Z",
+    "acknowledged": false,
+    "agent_id": "agent-crew-scheduler"
+  },
+  {
+    "id": "alt-003",
+    "severity": "HIGH",
+    "type": "NOTAM_TFR",
+    "title": "Active TFR — LAX 18:00–23:00Z",
+    "message": "VIP movement TFR SFC-5000ft within 10nm of LAX active 18:00–23:00Z. Impacts TA117 arrival routing.",
+    "entity_type": "notam",
+    "entity_id": "ntm-003",
+    "created_utc": "2026-04-22T05:10:00Z",
+    "acknowledged": false,
+    "agent_id": "agent-notam-analyst"
+  },
+  {
+    "id": "alt-004",
+    "severity": "MEDIUM",
+    "type": "DELAY",
+    "title": "45-min Delay — TA103 (MX)",
+    "message": "TA103 MIA→DFW is delayed 45 minutes due to maintenance on N104TA. Alternate aircraft being evaluated.",
+    "entity_type": "flight",
+    "entity_id": "flt-004",
+    "created_utc": "2026-04-22T05:00:00Z",
+    "acknowledged": true,
+    "agent_id": "agent-dispatcher"
+  },
+  {
+    "id": "alt-005",
+    "severity": "MEDIUM",
+    "type": "DIVERT",
+    "title": "Divert — TA109 to PHL",
+    "message": "TA109 ATL→JFK diverted to PHL due to weather. Crew and passenger recovery underway.",
+    "entity_type": "flight",
+    "entity_id": "flt-010",
+    "created_utc": "2026-04-22T04:45:00Z",
+    "acknowledged": false,
+    "agent_id": "agent-ops-coordinator"
+  },
+  {
+    "id": "alt-006",
+    "severity": "LOW",
+    "type": "APPROVAL_PENDING",
+    "title": "Pending Approval — Fuel Uplift TA102",
+    "message": "Dispatcher agent proposes +200lb additional fuel uplift for TA102. Awaiting operator approval.",
+    "entity_type": "flight",
+    "entity_id": "flt-003",
+    "created_utc": "2026-04-22T05:47:00Z",
+    "acknowledged": false,
+    "agent_id": "agent-dispatcher"
+  }
+]

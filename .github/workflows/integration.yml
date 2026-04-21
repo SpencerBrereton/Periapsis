@@ -1,0 +1,83 @@
+name: Integration Tests
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: integration-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integration:
+    name: Integration Tests (docker-compose)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # ── Start the full stack ──────────────────────────────────────────────
+      - name: Start services
+        run: docker compose up -d --wait
+        env:
+          COMPOSE_FILE: docker-compose.yml
+
+      - name: Wait for PostgreSQL to be healthy
+        run: |
+          for i in {1..30}; do
+            docker compose exec -T postgres pg_isready -U periapsis_admin && break
+            echo "Waiting for postgres... ($i/30)"
+            sleep 2
+          done
+
+      - name: Wait for NATS to be healthy
+        run: |
+          for i in {1..15}; do
+            curl -sf http://localhost:8222/healthz && break
+            echo "Waiting for NATS... ($i/15)"
+            sleep 2
+          done
+
+      # ── Seed data ─────────────────────────────────────────────────────────
+      - name: Seed fixture data
+        run: make seed
+
+      # ── Python integration tests ──────────────────────────────────────────
+      - uses: astral-sh/setup-uv@v4
+      - name: Install Python deps
+        run: uv sync --all-extras
+      - name: Run Python integration tests
+        run: uv run pytest tests/integration -v --tb=short
+        env:
+          DATABASE_URL: postgresql://periapsis_admin:periapsis_password@localhost:5432/periapsis_platform
+          REDIS_URL: redis://localhost:6379
+          NATS_URL: nats://periapsis_dev:dev_password@localhost:4222
+
+      # ── Go integration tests ──────────────────────────────────────────────
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache: true
+      - name: Run Go integration tests
+        run: go test -v -race -tags=integration ./...
+        env:
+          DATABASE_URL: postgresql://periapsis_admin:periapsis_password@localhost:5432/periapsis_platform
+          NATS_URL: nats://periapsis_dev:dev_password@localhost:4222
+
+      # ── Tear down ─────────────────────────────────────────────────────────
+      - name: Collect logs on failure
+        if: failure()
+        run: docker compose logs --no-color > /tmp/compose-logs.txt 2>&1
+
+      - name: Upload logs artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compose-logs
+          path: /tmp/compose-logs.txt
+          retention-days: 7
+
+      - name: Stop services
+        if: always()
+        run: docker compose down -v

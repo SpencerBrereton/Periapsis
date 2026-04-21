@@ -1,0 +1,17 @@
+[project]
+name = "periapsis-observability"
+version = "0.1.0"
+description = "Shared observability primitives: logging, tracing, metrics, correlation"
+requires-python = ">=3.11"
+dependencies = [
+    "structlog>=24.1.0",
+    "opentelemetry-sdk>=1.24.0",
+    "opentelemetry-exporter-otlp-proto-grpc>=1.24.0",
+    "opentelemetry-instrumentation-fastapi>=0.45b0",
+    "prometheus-client>=0.20.0",
+    "starlette>=0.36.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

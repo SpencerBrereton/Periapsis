@@ -1,0 +1,44 @@
+[
+  {
+    "id": "st-001",
+    "icao": "KJFK",
+    "iata": "JFK",
+    "name": "John F. Kennedy International Airport",
+    "city": "New York",
+    "timezone": "America/New_York",
+    "hub": true,
+    "gates": [
+      { "id": "g-JFK-B12", "label": "B12", "occupied": true, "aircraft_id": "ac-001", "flight_id": "flt-001" },
+      { "id": "g-JFK-B14", "label": "B14", "occupied": false, "aircraft_id": null, "flight_id": null },
+      { "id": "g-JFK-C3",  "label": "C3",  "occupied": true, "aircraft_id": "ac-002", "flight_id": "flt-011" },
+      { "id": "g-JFK-C5",  "label": "C5",  "occupied": false, "aircraft_id": null, "flight_id": null }
+    ]
+  },
+  {
+    "id": "st-002",
+    "icao": "KORD",
+    "iata": "ORD",
+    "name": "O'Hare International Airport",
+    "city": "Chicago",
+    "timezone": "America/Chicago",
+    "hub": true,
+    "gates": [
+      { "id": "g-ORD-H7",  "label": "H7",  "occupied": true, "aircraft_id": "ac-003", "flight_id": "flt-003" },
+      { "id": "g-ORD-H9",  "label": "H9",  "occupied": false, "aircraft_id": null, "flight_id": null },
+      { "id": "g-ORD-K1",  "label": "K1",  "occupied": true, "aircraft_id": "ac-004", "flight_id": "flt-012" }
+    ]
+  },
+  {
+    "id": "st-003",
+    "icao": "KLAX",
+    "iata": "LAX",
+    "name": "Los Angeles International Airport",
+    "city": "Los Angeles",
+    "timezone": "America/Los_Angeles",
+    "hub": false,
+    "gates": [
+      { "id": "g-LAX-T4-A1", "label": "T4-A1", "occupied": false, "aircraft_id": null, "flight_id": null },
+      { "id": "g-LAX-T4-A3", "label": "T4-A3", "occupied": true, "aircraft_id": "ac-005", "flight_id": "flt-018" }
+    ]
+  }
+]
