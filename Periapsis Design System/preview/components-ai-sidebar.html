@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #060810; font-family: 'Space Grotesk', sans-serif; padding: 18px 20px; }
+.card { background: #0f1420; border: 1px solid rgba(0,204,245,0.2); border-radius: 5px; overflow: hidden; width: 260px; }
+.card-header { padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 6px; }
+.alert { padding: 7px 12px; border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; gap: 8px; align-items: flex-start; }
+.alert:last-child { border-bottom: none; }
+.icon { font-size: 12px; margin-top: 1px; flex-shrink: 0; }
+.alert-title { font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px; font-family: 'JetBrains Mono', monospace; }
+.alert-msg { font-size: 10px; color: #7a8ea8; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-header">
+    <span style="font-size:9px;color:#00ccf5;font-weight:800;letter-spacing:0.12em;font-family:'JetBrains Mono',monospace">◈ AI INSIGHTS</span>
+    <div style="margin-left:auto;width:16px;height:16px;border-radius:50%;background:rgba(0,204,245,0.1);border:1px solid #00ccf5;display:flex;align-items:center;justify-content:center;font-size:9px;color:#00ccf5;font-weight:700">5</div>
+  </div>
+  <div class="alert">
+    <span class="icon" style="color:#f06060">⚡</span>
+    <div>
+      <div class="alert-title" style="color:#f06060">N567AA · CONFLICT</div>
+      <div class="alert-msg">Tight turnaround — only 70 min vs 90 min minimum required.</div>
+    </div>
+  </div>
+  <div class="alert">
+    <span class="icon" style="color:#e8920a">◷</span>
+    <div>
+      <div class="alert-title" style="color:#e8920a">N234SW · DELAY RISK</div>
+      <div class="alert-msg">Predicted +45 min delay due to ATC flow at DEN ARTCC.</div>
+    </div>
+  </div>
+  <div class="alert">
+    <span class="icon" style="color:#50d090">◈</span>
+    <div>
+      <div class="alert-title" style="color:#50d090">N412UA · OPTIMIZE</div>
+      <div class="alert-msg">Advance departure 20 min to avoid ARTCC flow restriction.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

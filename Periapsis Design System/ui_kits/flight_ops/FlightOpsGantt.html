@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Periapsis — Flight Operations Timeline</title>
+<style>
+@font-face {
+  font-family: 'Roboto';
+  src: url('../../fonts/Roboto-VariableFont_wdth_wght.ttf') format('truetype');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Roboto';
+  src: url('../../fonts/Roboto-Italic-VariableFont_wdth_wght.ttf') format('truetype');
+  font-weight: 100 900; font-style: italic; font-display: swap;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root { height: 100%; overflow: hidden; }
+  body { font-family: 'Roboto', sans-serif; }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(128,160,200,0.15); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(128,160,200,0.28); }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 1; box-shadow: 0 0 4px currentColor; }
+    50% { opacity: 0.5; box-shadow: none; }
+  }
+  @keyframes shimmer {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  button { font-family: 'Roboto', sans-serif; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useRef, useEffect, useMemo, useCallback } = React;
+
+// ─── TIME UTILS ──────────────────────────────────────────────────────────────
+const DAY_START = new Date(2026, 3, 19, 0, 0, 0).getTime();
+const NOW_TS    = new Date(2026, 3, 19, 14, 23, 0).getTime();
+const t = (h, m = 0) => DAY_START + (h * 60 + m) * 60000;
+
+const fmtHHMM  = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+const fmtDur   = ms => { const h = Math.floor(ms/3600000), m = Math.floor((ms%3600000)/60000); return h > 0 ? `${h}h ${m}m` : `${m}m`; };
+const msToX    = (ms, hpx) => ((ms - DAY_START) / 3600000) * hpx;
+
+// ─── FLEET DATA ──────────────────────────────────────────────────────────────
+const FLEET = [
+  { tail:'N412UA', type:'B737-800',   op:'United Airlines',    base:'ORD' },
+  { tail:'N567AA', type:'A320-200',   op:'American Airlines',  base:'JFK' },
+  { tail:'N891DL', type:'B757-200',   op:'Delta Air Lines',    base:'ATL' },
+  { tail:'N234SW', type:'B737 MAX 8', op:'Southwest Airlines', base:'DAL' },
+  { tail:'N678UA', type:'A319-100',   op:'United Airlines',    base:'EWR' },
+  { tail:'N123AA', type:'B787-9',     op:'American Airlines',  base:'JFK' },
+  { tail:'N345DL', type:'A321-200',   op:'Delta Air Lines',    base:'MSP' },
+  { tail:'N789SW', type:'B737-700',   op:'Southwest Airlines', base:'MDW' },
+  { tail:'N456UA', type:'B777-200ER', op:'United Airlines',    base:'SFO' },
+  { tail:'N901AA', type:'A330-300',   op:'American Airlines',  base:'MIA' },
+];
+
+const FLIGHTS = [
+  { id:'f01', tail:'N412UA', cs:'UAL412', from:'ORD', to:'LAX', dep:t( 6,10), arr:t( 8,45), status:'completed', gate:'B12' },
+  { id:'f02', tail:'N412UA', cs:'UAL890', from:'LAX', to:'SFO', dep:t( 9,30), arr:t(10,55), status:'completed', gate:'C4'  },
+  { id:'f03', tail:'N412UA', cs:'UAL233', from:'SFO', to:'DEN', dep:t(11,45), arr:t(14,20), status:'active',    gate:'D7'  },
+  { id:'f04', tail:'N412UA', cs:'UAL778', from:'DEN', to:'ORD', dep:t(15,30), arr:t(18,10), status:'scheduled', gate:'A3'  },
+
+  { id:'f05', tail:'N567AA', cs:'AAL567', from:'JFK', to:'MIA', dep:t( 7,20), arr:t(10, 5), status:'completed', gate:'T4'  },
+  { id:'f06', tail:'N567AA', cs:'AAL201', from:'MIA', to:'DFW', dep:t(11,15), arr:t(13,30), status:'delayed',   gate:'D3', delayMin:45 },
+  { id:'f07', tail:'N567AA', cs:'AAL445', from:'DFW', to:'LAX', dep:t(15, 0), arr:t(17,20), status:'scheduled', gate:'B8'  },
+
+  { id:'f08', tail:'N891DL', cs:'DAL891', from:'ATL', to:'JFK', dep:t( 8, 0), arr:t(10,30), status:'completed', gate:'C5'  },
+  { id:'f09', tail:'N891DL', cs:'DAL334', from:'JFK', to:'ATL', dep:t(13,15), arr:t(15,45), status:'active',    gate:'A10' },
+  { id:'f10', tail:'N891DL', cs:'DAL112', from:'ATL', to:'MCO', dep:t(17, 0), arr:t(18,15), status:'scheduled', gate:'T2'  },
+
+  { id:'f11', tail:'N234SW', cs:'SWA234', from:'DAL', to:'PHX', dep:t( 5,45), arr:t( 7,30), status:'completed', gate:'14'  },
+  { id:'f12', tail:'N234SW', cs:'SWA788', from:'PHX', to:'LAS', dep:t( 8,15), arr:t( 9,10), status:'completed', gate:'C2'  },
+  { id:'f13', tail:'N234SW', cs:'SWA102', from:'LAS', to:'DEN', dep:t(12, 0), arr:t(14, 0), status:'delayed',   gate:'A4', delayMin:30 },
+  { id:'f14', tail:'N234SW', cs:'SWA567', from:'DEN', to:'DAL', dep:t(16,30), arr:t(19, 0), status:'scheduled', gate:'B6'  },
+
+  { id:'f15', tail:'N678UA', cs:'UAL678', from:'EWR', to:'ORD', dep:t( 9, 0), arr:t(10,45), status:'completed', gate:'C9'  },
+  { id:'f16', tail:'N678UA', cs:'UAL991', from:'ORD', to:'EWR', dep:t(14,15), arr:t(17,30), status:'scheduled', gate:'B14' },
+
+  { id:'f17', tail:'N123AA', cs:'AAL100', from:'JFK', to:'LHR', dep:t( 0,30), arr:t(13, 0), status:'completed', gate:'T8'  },
+  { id:'f18', tail:'N123AA', cs:'AAL101', from:'LHR', to:'JFK', dep:t(16,30), arr:t(19,45), status:'scheduled', gate:'T7'  },
+
+  { id:'f19', tail:'N345DL', cs:'DAL345', from:'MSP', to:'ATL', dep:t( 7,30), arr:t(10, 0), status:'completed', gate:'D4'  },
+  { id:'f20', tail:'N345DL', cs:'DAL656', from:'ATL', to:'MSP', dep:t(13, 0), arr:t(15,30), status:'active',    gate:'C7'  },
+  { id:'f21', tail:'N345DL', cs:'DAL788', from:'MSP', to:'SEA', dep:t(17,15), arr:t(19,30), status:'scheduled', gate:'A2'  },
+
+  { id:'f22', tail:'N789SW', cs:'SWA789', from:'MDW', to:'BNA', dep:t(10,30), arr:t(12, 0), status:'completed', gate:'8'   },
+  { id:'f23', tail:'N789SW', cs:'SWA344', from:'BNA', to:'HOU', dep:t(13,30), arr:t(15, 0), status:'active',    gate:'B3'  },
+  { id:'f24', tail:'N789SW', cs:'SWA901', from:'HOU', to:'MDW', dep:t(17,45), arr:t(20,15), status:'scheduled', gate:'A1'  },
+
+  { id:'f25', tail:'N456UA', cs:'UAL456', from:'SFO', to:'NRT', dep:t( 1, 0), arr:t(23,30), status:'active',    gate:'G8'  },
+
+  { id:'f26', tail:'N901AA', cs:'AAL901', from:'MIA', to:'MAD', dep:t(22, 0), arr:t(28, 0), status:'scheduled', gate:'T3'  },
+];
+
+const MX_EVENTS = [
+  { id:'mx1', tail:'N678UA', start:t(11, 0), end:t(13,45), type:'scheduled',   label:'Line Check'  },
+  { id:'mx2', tail:'N789SW', start:t( 7, 0), end:t(10, 0), type:'scheduled',   label:'A-Check'     },
+  { id:'mx3', tail:'N901AA', start:t( 0, 0), end:t(21,30), type:'scheduled',   label:'C-Check'     },
+  { id:'mx4', tail:'N567AA', start:t(13,45), end:t(14,45), type:'unscheduled', label:'AOG Repair'  },
+];
+
+const AI_ALERTS = [
+  { id:'ai1', tail:'N567AA', fid:'f07', type:'conflict',  msg:'Tight turnaround — only 70 min vs 90 min minimum required.' },
+  { id:'ai2', tail:'N234SW', fid:'f13', type:'delay',     msg:'Predicted +45 min delay due to ATC flow at DEN ARTCC.' },
+  { id:'ai3', tail:'N412UA', fid:'f04', type:'optimize',  msg:'Advance departure 20 min to avoid ARTCC flow restriction window.' },
+  { id:'ai4', tail:'N345DL', fid:'f21', type:'conflict',  msg:'Aircraft out of position if DAL656 arrives >22 min late.' },
+  { id:'ai5', tail:'N891DL', fid:'f09', type:'delay',     msg:'Wx hold likely at ATL — ground stop probability 68%.' },
+];
+
+// ─── THEMES ──────────────────────────────────────────────────────────────────
+const DARK = {
+  bg:          '#060810',
+  surface:     '#0b0e16',
+  surface2:    '#0f1420',
+  surface3:    '#141a28',
+  border:      'rgba(255,255,255,0.05)',
+  borderMid:   'rgba(255,255,255,0.09)',
+  borderHi:    'rgba(255,255,255,0.18)',
+  text:        '#d8e4f2',
+  textMid:     '#7a8ea8',
+  textDim:     '#354050',
+  // Accent
+  accent:      '#00ccf5',
+  accentBg:    'rgba(0,204,245,0.1)',
+  accentGlow:  '0 0 12px rgba(0,204,245,0.4)',
+  violet:      '#7c6ef5',
+  violetBg:    'rgba(124,110,245,0.12)',
+  // Status
+  active:      '#00ccf5',
+  activeBg:    'rgba(0,204,245,0.14)',
+  activeGlow:  '0 0 10px rgba(0,204,245,0.45)',
+  scheduled:   '#3b80f0',
+  scheduledBg: 'rgba(59,128,240,0.14)',
+  delayed:     '#e8920a',
+  delayedBg:   'rgba(232,146,10,0.16)',
+  delayedGlow: '0 0 8px rgba(232,146,10,0.35)',
+  completed:   '#111825',
+  completedBorder: 'rgba(255,255,255,0.09)',
+  completedText: '#4a5a70',
+  mxSched:     '#6655d4',
+  mxSchedBg:   'rgba(102,85,212,0.18)',
+  mxUnsched:   '#d44444',
+  mxUnschedBg: 'rgba(212,68,68,0.16)',
+  // AI
+  aiBg:        'rgba(0,204,245,0.04)',
+  aiBorder:    'rgba(0,204,245,0.22)',
+  // Grid
+  gridMajor:   'rgba(255,255,255,0.055)',
+  gridMinor:   'rgba(255,255,255,0.022)',
+  now:         '#00ccf5',
+  laneAlt:     'rgba(255,255,255,0.013)',
+  rowHover:    'rgba(255,255,255,0.022)',
+  // AI dot colors
+  aiConflict:  '#f06060',
+  aiDelay:     '#e8920a',
+  aiOptimize:  '#50d090',
+};
+
+const LIGHT = {
+  bg:          '#edf1f7',
+  surface:     '#ffffff',
+  surface2:    '#f4f7fb',
+  surface3:    '#eef2f8',
+  border:      'rgba(0,0,0,0.07)',
+  borderMid:   'rgba(0,0,0,0.11)',
+  borderHi:    'rgba(0,0,0,0.22)',
+  text:        '#0c1628',
+  textMid:     '#566880',
+  textDim:     '#a0b0c4',
+  accent:      '#0070cc',
+  accentBg:    'rgba(0,112,204,0.09)',
+  accentGlow:  '0 0 8px rgba(0,112,204,0.28)',
+  violet:      '#5540cc',
+  violetBg:    'rgba(85,64,204,0.09)',
+  active:      '#0070cc',
+  activeBg:    'rgba(0,112,204,0.1)',
+  activeGlow:  '0 0 7px rgba(0,112,204,0.3)',
+  scheduled:   '#1a5fd6',
+  scheduledBg: 'rgba(26,95,214,0.1)',
+  delayed:     '#b06000',
+  delayedBg:   'rgba(176,96,0,0.1)',
+  delayedGlow: '0 0 6px rgba(176,96,0,0.25)',
+  completed:   '#e8ecf4',
+  completedBorder: 'rgba(0,0,0,0.1)',
+  completedText: '#8090a8',
+  mxSched:     '#5540cc',
+  mxSchedBg:   'rgba(85,64,204,0.09)',
+  mxUnsched:   '#cc3333',
+  mxUnschedBg: 'rgba(204,51,51,0.09)',
+  aiBg:        'rgba(0,112,204,0.04)',
+  aiBorder:    'rgba(0,112,204,0.2)',
+  gridMajor:   'rgba(0,0,0,0.07)',
+  gridMinor:   'rgba(0,0,0,0.03)',
+  now:         '#0070cc',
+  laneAlt:     'rgba(0,0,0,0.018)',
+  rowHover:    'rgba(0,0,0,0.025)',
+  aiConflict:  '#d44444',
+  aiDelay:     '#b06000',
+  aiOptimize:  '#207850',
+};
+
+// ─── ZOOM CONFIGS ────────────────────────────────────────────────────────────
+const ZOOMS = [
+  { key:'6H',  hpx:200, major:1,  minor:0.5, span:27 },
+  { key:'12H', hpx:110, major:2,  minor:1,   span:27 },
+  { key:'24H', hpx:58,  major:3,  minor:1,   span:27 },
+  { key:'3D',  hpx:24,  major:6,  minor:3,   span:27 },
+];
+
+// ─── COMPONENTS ──────────────────────────────────────────────────────────────
+
+const Logo = ({ T, size = 30 }) => (
+  <svg width={size} height={size} viewBox="0 0 30 30" fill="none">
+    <ellipse cx="15" cy="15" rx="12" ry="6.5" stroke={T.accent} strokeWidth="1.4" fill="none"
+      transform="rotate(-22 15 15)" strokeDasharray="28 7" />
+    <circle cx="15" cy="15" r="4.5" stroke={T.accent} strokeWidth="1.4" fill="none" />
+    <circle cx="15" cy="15" r="2" fill={T.accent} />
+    <circle cx="25" cy="8.5" r="1.8" fill={T.accent} opacity="0.85" />
+    <circle cx="25" cy="8.5" r="3.5" stroke={T.accent} strokeWidth="0.6" fill="none" opacity="0.3" />
+  </svg>
+);
+
+const StatusDot = ({ status, T }) => {
+  const c = { active: T.active, delayed: T.delayed, scheduled: T.scheduled, completed: T.completedText }[status] || T.textDim;
+  return <div style={{ width:6, height:6, borderRadius:'50%', background:c, flexShrink:0,
+    animation: status==='active' ? 'pulseGlow 2.2s ease-in-out infinite' : 'none',
+    color: c }} />;
+};
+
+// ─── AI TYPE CONFIG ───────────────────────────────────────────────────────────
+const aiConfig = (type, T) => ({
+  conflict: { color: T.aiConflict, icon: '⚡', label: 'CONFLICT' },
+  delay:    { color: T.aiDelay,    icon: '◷', label: 'DELAY RISK' },
+  optimize: { color: T.aiOptimize, icon: '◈', label: 'OPTIMIZE' },
+}[type] || { color: T.accent, icon: '◎', label: type.toUpperCase() });
+
+// ─── HEADER ──────────────────────────────────────────────────────────────────
+function Header({ T, dark, setDark, zoomIdx, setZoomIdx, filter, setFilter, showAI, setShowAI }) {
+  const filters = ['all','active','delayed','scheduled','completed'];
+  const filterColors = { all:T.accent, active:T.active, delayed:T.delayed, scheduled:T.scheduled, completed:T.textMid };
+
+  return (
+    <div style={{ height:54, background:T.surface, borderBottom:`1px solid ${T.borderMid}`,
+      display:'flex', alignItems:'center', paddingInline:16, gap:14, flexShrink:0, zIndex:30 }}>
+
+      {/* Brand */}
+      <div style={{ display:'flex', alignItems:'center', gap:9, marginRight:4 }}>
+        <Logo T={T} size={28} />
+        <div>
+          <div style={{ fontSize:12, fontWeight:700, letterSpacing:'0.07em', color:T.text, lineHeight:1.2 }}>PERIAPSIS</div>
+          <div style={{ fontSize:9, color:T.textDim, letterSpacing:'0.13em', textTransform:'uppercase' }}>FLIGHT OPS</div>
+        </div>
+      </div>
+
+      <div style={{ width:1, height:26, background:T.border }} />
+
+      {/* Date context */}
+      <div style={{ fontSize:11, fontFamily:"'JetBrains Mono',monospace", color:T.textMid, letterSpacing:'0.04em' }}>
+        19 APR 2026
+      </div>
+
+      <div style={{ width:1, height:26, background:T.border }} />
+
+      {/* Status filters */}
+      <div style={{ display:'flex', gap:3 }}>
+        {filters.map(s => {
+          const fc = filterColors[s];
+          const active = filter === s;
+          return (
+            <button key={s} onClick={() => setFilter(s)} style={{
+              padding:'3px 9px', borderRadius:3, cursor:'pointer', fontSize:10, fontWeight:600,
+              letterSpacing:'0.04em', textTransform:'capitalize',
+              border:`1px solid ${active ? fc : T.border}`,
+              background: active ? `${fc}18` : 'transparent',
+              color: active ? fc : T.textMid,
+              transition:'all 0.12s',
+            }}>{s}</button>
+          );
+        })}
+      </div>
+
+      <div style={{ flex:1 }} />
+
+      {/* AI toggle */}
+      <button onClick={() => setShowAI(v => !v)} style={{
+        padding:'3px 10px', borderRadius:3, cursor:'pointer', fontSize:10, fontWeight:600,
+        letterSpacing:'0.06em', fontFamily:"'JetBrains Mono',monospace",
+        border:`1px solid ${showAI ? T.accent : T.border}`,
+        background: showAI ? T.accentBg : 'transparent',
+        color: showAI ? T.accent : T.textMid,
+        transition:'all 0.12s',
+      }}>AI LAYER</button>
+
+      <div style={{ width:1, height:26, background:T.border }} />
+
+      {/* Live badge */}
+      <div style={{ display:'flex', alignItems:'center', gap:6 }}>
+        <div style={{ width:5, height:5, borderRadius:'50%', background:T.active, color:T.active,
+          animation:'pulseGlow 2s infinite' }} />
+        <span style={{ fontSize:10, fontFamily:"'JetBrains Mono',monospace", color:T.textMid, letterSpacing:'0.05em' }}>
+          LIVE · {fmtHHMM(NOW_TS)}Z
+        </span>
+      </div>
+
+      <div style={{ width:1, height:26, background:T.border }} />
+
+      {/* Zoom */}
+      <div style={{ display:'flex', alignItems:'center', gap:3 }}>
+        <span style={{ fontSize:9, color:T.textDim, letterSpacing:'0.1em', marginRight:2 }}>ZOOM</span>
+        {ZOOMS.map((z, i) => (
+          <button key={z.key} onClick={() => setZoomIdx(i)} style={{
+            width:32, height:24, borderRadius:3, cursor:'pointer', fontSize:9, fontWeight:700,
+            fontFamily:"'JetBrains Mono',monospace",
+            border:`1px solid ${i===zoomIdx ? T.accent : T.border}`,
+            background: i===zoomIdx ? T.accentBg : 'transparent',
+            color: i===zoomIdx ? T.accent : T.textMid,
+          }}>{z.key}</button>
+        ))}
+      </div>
+
+      <div style={{ width:1, height:26, background:T.border }} />
+
+      {/* Theme */}
+      <button onClick={() => setDark(d => !d)} style={{
+        width:30, height:24, borderRadius:3, background:'transparent', cursor:'pointer',
+        border:`1px solid ${T.border}`, color:T.textMid, fontSize:12,
+        display:'flex', alignItems:'center', justifyContent:'center',
+      }}>{dark ? '☀' : '◑'}</button>
+    </div>
+  );
+}
+
+// ─── LANE LABEL ──────────────────────────────────────────────────────────────
+function LaneLabel({ ac, T, LANE_H, isAlt, selectedTail }) {
+  const acFlights = FLIGHTS.filter(f => f.tail === ac.tail);
+  const hasDelayed = acFlights.some(f => f.status === 'delayed');
+  const hasActive  = acFlights.some(f => f.status === 'active');
+  const statusC = hasDelayed ? T.delayed : hasActive ? T.active : T.textDim;
+  const isSelected = selectedTail === ac.tail;
+
+  return (
+    <div style={{
+      height:LANE_H, display:'flex', alignItems:'center', paddingInline:'12px 10px',
+      borderBottom:`1px solid ${T.border}`,
+      background: isSelected ? T.accentBg : isAlt ? T.laneAlt : 'transparent',
+      gap:9,
+    }}>
+      <div style={{ width:2.5, height:30, borderRadius:2, background:statusC, flexShrink:0 }} />
+      <div>
+        <div style={{ fontFamily:"'JetBrains Mono',monospace", fontSize:11, fontWeight:600,
+          color:T.text, letterSpacing:'0.05em', lineHeight:1.3 }}>{ac.tail}</div>
+        <div style={{ fontSize:9, color:T.textMid, marginTop:1, lineHeight:1.3 }}>{ac.type}</div>
+        <div style={{ fontSize:9, color:T.textDim, marginTop:0 }}>{ac.base}</div>
+      </div>
+    </div>
+  );
+}
+
+// ─── FLIGHT BLOCK ────────────────────────────────────────────────────────────
+function FlightBlock({ f, T, zoom, LANE_H, isSelected, onClick, onMouseEnter, onMouseLeave }) {
+  const PAD = 7;
+  const blockH = LANE_H - PAD * 2;
+  const x1 = msToX(f.dep, zoom.hpx);
+  const x2 = msToX(f.arr, zoom.hpx);
+  const w  = Math.max(4, x2 - x1);
+
+  let bg, border, textC, glow;
+  switch (f.status) {
+    case 'active':
+      bg=T.activeBg; border=T.active; textC=T.active; glow=T.activeGlow; break;
+    case 'delayed':
+      bg=T.delayedBg; border=T.delayed; textC=T.delayed; glow=T.delayedGlow; break;
+    case 'scheduled':
+      bg=T.scheduledBg; border=T.scheduled; textC=T.scheduled; glow='none'; break;
+    case 'completed':
+      bg=T.completed; border=T.completedBorder; textC=T.completedText; glow='none'; break;
+    default:
+      bg=T.surface3; border=T.border; textC=T.textMid; glow='none';
+  }
+
+  return (
+    <div
+      onClick={e => { e.stopPropagation(); onClick(f); }}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      style={{
+        position:'absolute', left:x1, top:PAD, width:w, height:blockH,
+        background:bg, border:`1px solid ${border}`, borderRadius:3, zIndex:3,
+        cursor:'pointer', overflow:'hidden', display:'flex', alignItems:'center',
+        boxShadow: isSelected ? `0 0 0 2px ${border}, ${glow}` : f.status==='active' ? glow : 'none',
+        transition:'box-shadow 0.15s',
+      }}
+    >
+      {/* Left accent bar */}
+      <div style={{ width:2, height:blockH-6, marginLeft:4, background:border, borderRadius:1, flexShrink:0 }} />
+
+      {w > 48 && (
+        <div style={{ paddingLeft:5, overflow:'hidden', lineHeight:1.25 }}>
+          <div style={{ fontSize:10, fontWeight:700, fontFamily:"'JetBrains Mono',monospace",
+            color:textC, whiteSpace:'nowrap', letterSpacing:'0.04em' }}>
+            {f.from}→{f.to}
+          </div>
+          {w > 88 && (
+            <div style={{ fontSize:9, color:textC, opacity:0.65, whiteSpace:'nowrap',
+              fontFamily:"'JetBrains Mono',monospace" }}>{f.cs}</div>
+          )}
+        </div>
+      )}
+
+      {f.status === 'delayed' && w > 20 && (
+        <div style={{ position:'absolute', right:4, top:'50%', transform:'translateY(-50%)',
+          fontSize:9, color:T.delayed }}>▲</div>
+      )}
+    </div>
+  );
+}
+
+// ─── MX BLOCK ────────────────────────────────────────────────────────────────
+function MxBlock({ mx, T, zoom, LANE_H }) {
+  const PAD = 7;
+  const blockH = LANE_H - PAD * 2;
+  const x1 = msToX(mx.start, zoom.hpx);
+  const w  = Math.max(4, msToX(mx.end, zoom.hpx) - x1);
+  const isUnsched = mx.type === 'unscheduled';
+  const color = isUnsched ? T.mxUnsched : T.mxSched;
+  const bg    = isUnsched ? T.mxUnschedBg : T.mxSchedBg;
+
+  return (
+    <div style={{
+      position:'absolute', left:x1, top:PAD, width:w, height:blockH,
+      background:bg, border:`1px solid ${color}`, borderRadius:3, zIndex:2,
+      display:'flex', alignItems:'center', overflow:'hidden', paddingLeft:5,
+    }}>
+      {w > 50 && (
+        <span style={{ fontSize:9, color, fontWeight:700, letterSpacing:'0.07em',
+          textTransform:'uppercase', whiteSpace:'nowrap' }}>
+          {isUnsched ? '⚡ ' : '⚙ '}{mx.label}
+        </span>
+      )}
+    </div>
+  );
+}
+
+// ─── AI BAND ─────────────────────────────────────────────────────────────────
+function AIBand({ alert, T, zoom, LANE_H, flights }) {
+  const flight = flights.find(f => f.id === alert.fid);
+  if (!flight) return null;
+
+  // Show band over the relevant flight's span
+  const x1 = msToX(flight.dep, zoom.hpx) - 2;
+  const x2 = msToX(flight.arr, zoom.hpx) + 2;
+  const w  = Math.max(4, x2 - x1);
+  const cfg = aiConfig(alert.type, T);
+
+  return (
+    <div style={{
+      position:'absolute', left:x1, top:0, width:w, height:LANE_H,
+      background:T.aiBg,
+      borderLeft:`1.5px dashed ${cfg.color}`,
+      borderRight:`1.5px dashed ${cfg.color}`,
+      pointerEvents:'none', zIndex:1,
+      opacity:0.75,
+    }}>
+      {/* Top label */}
+      <div style={{ position:'absolute', top:2, left:4, display:'flex', alignItems:'center', gap:2 }}>
+        <span style={{ fontSize:9, color:cfg.color, fontWeight:700, letterSpacing:'0.08em',
+          fontFamily:"'JetBrains Mono',monospace", opacity:0.9 }}>
+          {cfg.icon} AI
+        </span>
+      </div>
+    </div>
+  );
+}
+
+// ─── TURNAROUND LINE ─────────────────────────────────────────────────────────
+function TurnaroundLine({ f1, f2, T, zoom, LANE_H }) {
+  const x1 = msToX(f1.arr, zoom.hpx);
+  const x2 = msToX(f2.dep, zoom.hpx);
+  const w  = x2 - x1;
+  if (w < 3) return null;
+  const gapMin = (f2.dep - f1.arr) / 60000;
+  const isTight = gapMin < 60;
+  const PAD = 7;
+  const blockH = LANE_H - PAD * 2;
+  const midY = PAD + blockH / 2;
+
+  return (
+    <div style={{
+      position:'absolute', left:x1, top: midY - 1, width:w, height:2,
+      background: isTight ? `${T.delayed}40` : T.border,
+      zIndex:2, pointerEvents:'none',
+    }} />
+  );
+}
+
+// ─── SWIM LANE ────────────────────────────────────────────────────────────────
+function SwimLane({ ac, T, zoom, LANE_H, isAlt, selectedFlight, showAI, onFlightClick, onHover }) {
+  const flights = FLIGHTS.filter(f => f.tail === ac.tail).sort((a,b)=>a.dep-b.dep);
+  const mxEvents = MX_EVENTS.filter(m => m.tail === ac.tail);
+  const aiAlerts = AI_ALERTS.filter(a => a.tail === ac.tail);
+
+  return (
+    <div style={{ height:LANE_H, position:'relative', borderBottom:`1px solid ${T.border}`,
+      background: isAlt ? T.laneAlt : 'transparent' }}>
+
+      {/* AI bands */}
+      {showAI && aiAlerts.map(a => (
+        <AIBand key={a.id} alert={a} T={T} zoom={zoom} LANE_H={LANE_H} flights={flights} />
+      ))}
+
+      {/* Maintenance */}
+      {mxEvents.map(mx => (
+        <MxBlock key={mx.id} mx={mx} T={T} zoom={zoom} LANE_H={LANE_H} />
+      ))}
+
+      {/* Turnaround connectors */}
+      {flights.slice(0,-1).map((f,i) => (
+        <TurnaroundLine key={`ta${i}`} f1={f} f2={flights[i+1]} T={T} zoom={zoom} LANE_H={LANE_H} />
+      ))}
+
+      {/* Flight blocks */}
+      {flights.map(f => (
+        <FlightBlock
+          key={f.id} f={f} T={T} zoom={zoom} LANE_H={LANE_H}
+          isSelected={selectedFlight?.id === f.id}
+          onClick={onFlightClick}
+          onMouseEnter={e => onHover(f, e)}
+          onMouseLeave={() => onHover(null, null)}
+        />
+      ))}
+    </div>
+  );
+}
+
+// ─── TIME RULER ──────────────────────────────────────────────────────────────
+function TimeRuler({ T, zoom, RULER_H, totalW }) {
+  const ticks = [];
+  const { span, hpx, major, minor } = zoom;
+
+  for (let h = 0; h <= span; h++) {
+    const x = h * hpx;
+    const isMajor = h % major === 0;
+    if (isMajor) {
+      ticks.push(
+        <g key={`h${h}`}>
+          <line x1={x} y1={RULER_H-14} x2={x} y2={RULER_H} stroke={T.borderMid} strokeWidth="1" />
+          <text x={x+4} y={RULER_H-18} fill={T.textMid} fontSize="10"
+            fontFamily="'JetBrains Mono',monospace" fontWeight="500">
+            {String(h%24).padStart(2,'0')}:00
+          </text>
+        </g>
+      );
+    }
+    // minor ticks (half-hour etc)
+    if (minor < major) {
+      const steps = major / minor;
+      for (let s = 1; s < steps; s++) {
+        const sx = (h + s * minor / major) * hpx;
+        if (sx <= totalW) ticks.push(
+          <line key={`h${h}s${s}`} x1={sx} y1={RULER_H-7} x2={sx} y2={RULER_H}
+            stroke={T.border} strokeWidth="0.8" />
+        );
+      }
+    }
+  }
+
+  return (
+    <svg width={totalW} height={RULER_H} style={{ display:'block' }}>
+      {ticks}
+    </svg>
+  );
+}
+
+// ─── GRID LINES ──────────────────────────────────────────────────────────────
+function GridLines({ T, zoom, totalW, totalH }) {
+  const { span, hpx, major, minor } = zoom;
+  const lines = [];
+
+  for (let h = 0; h <= span; h++) {
+    const x = h * hpx;
+    const isMajor = h % major === 0;
+    lines.push(
+      <line key={`g${h}`} x1={x} y1={0} x2={x} y2={totalH}
+        stroke={isMajor ? T.gridMajor : T.gridMinor} strokeWidth={isMajor ? 1 : 0.5} />
+    );
+    if (minor < major) {
+      const steps = major / minor;
+      for (let s = 1; s < steps; s++) {
+        const sx = (h + s * minor / major) * hpx;
+        if (sx <= totalW) lines.push(
+          <line key={`g${h}s${s}`} x1={sx} y1={0} x2={sx} y2={totalH}
+            stroke={T.gridMinor} strokeWidth={0.4} />
+        );
+      }
+    }
+  }
+
+  return (
+    <svg width={totalW} height={totalH} style={{ position:'absolute',top:0,left:0,pointerEvents:'none',display:'block' }}>
+      {lines}
+    </svg>
+  );
+}
+
+// ─── NOW LINE ────────────────────────────────────────────────────────────────
+function NowLine({ T, zoom, totalH }) {
+  const x = msToX(NOW_TS, zoom.hpx);
+  if (x < 0) return null;
+  return (
+    <div style={{ position:'absolute', left:x, top:0, bottom:0, width:1,
+      background:T.now, opacity:0.65, pointerEvents:'none', zIndex:6,
+      boxShadow:`0 0 6px ${T.now}80` }}>
+      <div style={{ position:'absolute', top:3, transform:'translateX(-50%)',
+        background:T.now, borderRadius:2, padding:'1px 4px',
+        fontSize:8, fontFamily:"'JetBrains Mono',monospace", color:'#000', fontWeight:800, letterSpacing:'0.08em' }}>
+        NOW
+      </div>
+    </div>
+  );
+}
+
+// ─── DETAIL PANEL ────────────────────────────────────────────────────────────
+function DetailPanel({ T, flight, onClose }) {
+  const ac = FLEET.find(a => a.tail === flight.tail);
+  const ai = AI_ALERTS.find(a => a.fid === flight.id);
+  const dur = flight.arr - flight.dep;
+  const cfg = ai ? aiConfig(ai.type, T) : null;
+
+  const statusC = { active:T.active, delayed:T.delayed, scheduled:T.scheduled, completed:T.completedText }[flight.status] || T.textMid;
+
+  const row = (label, val) => (
+    <div style={{ display:'flex', justifyContent:'space-between', alignItems:'baseline',
+      padding:'6px 0', borderBottom:`1px solid ${T.border}` }}>
+      <span style={{ fontSize:10, color:T.textDim }}>{label}</span>
+      <span style={{ fontSize:11, fontFamily:"'JetBrains Mono',monospace", color:T.text, fontWeight:500 }}>{val}</span>
+    </div>
+  );
+
+  return (
+    <div style={{ width:290, flexShrink:0, background:T.surface, borderLeft:`1px solid ${T.borderMid}`,
+      display:'flex', flexDirection:'column', animation:'fadeIn 0.18s ease', zIndex:20 }}>
+
+      {/* Header */}
+      <div style={{ padding:'12px 14px 10px', borderBottom:`1px solid ${T.border}`,
+        display:'flex', justifyContent:'space-between', alignItems:'flex-start' }}>
+        <div>
+          <div style={{ fontSize:9, color:T.textDim, letterSpacing:'0.12em', textTransform:'uppercase', marginBottom:4 }}>Flight Detail</div>
+          <div style={{ fontSize:20, fontWeight:700, fontFamily:"'JetBrains Mono',monospace", color:T.text, letterSpacing:'0.04em' }}>
+            {flight.cs}
+          </div>
+        </div>
+        <button onClick={onClose} style={{ width:26, height:26, borderRadius:3, border:`1px solid ${T.border}`,
+          background:'transparent', color:T.textMid, cursor:'pointer', fontSize:12,
+          display:'flex', alignItems:'center', justifyContent:'center' }}>✕</button>
+      </div>
+
+      <div style={{ flex:1, overflowY:'auto', padding:14 }}>
+
+        {/* Route viz */}
+        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:16 }}>
+          <div style={{ textAlign:'center' }}>
+            <div style={{ fontSize:22, fontWeight:700, fontFamily:"'JetBrains Mono',monospace", color:T.text }}>{flight.from}</div>
+            <div style={{ fontSize:9, color:T.textDim, marginTop:2, fontFamily:"'JetBrains Mono',monospace" }}>{fmtHHMM(flight.dep)}Z</div>
+          </div>
+          <div style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:2 }}>
+            <div style={{ width:'100%', height:1, background:T.borderMid, position:'relative' }}>
+              <div style={{ position:'absolute', left:'50%', top:'50%', transform:'translate(-50%,-50%)',
+                fontSize:13, color:T.textMid, background:T.surface, paddingInline:4 }}>✈</div>
+            </div>
+            <div style={{ fontSize:9, color:T.textDim, fontFamily:"'JetBrains Mono',monospace" }}>{fmtDur(dur)}</div>
+          </div>
+          <div style={{ textAlign:'center' }}>
+            <div style={{ fontSize:22, fontWeight:700, fontFamily:"'JetBrains Mono',monospace", color:T.text }}>{flight.to}</div>
+            <div style={{ fontSize:9, color:T.textDim, marginTop:2, fontFamily:"'JetBrains Mono',monospace" }}>{fmtHHMM(flight.arr)}Z</div>
+          </div>
+        </div>
+
+        {/* Status */}
+        <div style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'4px 9px', borderRadius:3,
+          border:`1px solid ${statusC}`, background:`${statusC}14`, marginBottom:14 }}>
+          <StatusDot status={flight.status} T={T} />
+          <span style={{ fontSize:10, fontWeight:700, color:statusC, textTransform:'uppercase', letterSpacing:'0.08em' }}>
+            {flight.status}
+          </span>
+          {flight.delayMin && <span style={{ fontSize:10, color:T.delayed }}>+{flight.delayMin}min</span>}
+        </div>
+
+        {/* Fields */}
+        {row('Tail Number', flight.tail)}
+        {row('Aircraft Type', ac?.type)}
+        {row('Operator', ac?.op)}
+        {row('Gate', flight.gate)}
+        {row('Departure', fmtHHMM(flight.dep) + 'Z')}
+        {row('Arrival', fmtHHMM(flight.arr) + 'Z')}
+        {row('Block Time', fmtDur(dur))}
+
+        {/* AI insight */}
+        {ai && (
+          <div style={{ marginTop:14, padding:'10px 12px', borderRadius:5,
+            border:`1px solid ${cfg.color}40`, background:`${cfg.color}0d` }}>
+            <div style={{ fontSize:9, color:cfg.color, fontWeight:800, letterSpacing:'0.12em',
+              textTransform:'uppercase', marginBottom:6 }}>
+              {cfg.icon} AI · {cfg.label}
+            </div>
+            <div style={{ fontSize:11, color:T.textMid, lineHeight:1.55 }}>{ai.msg}</div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ─── TOOLTIP ─────────────────────────────────────────────────────────────────
+function Tooltip({ T, tip }) {
+  if (!tip) return null;
+  const { flight, x, y } = tip;
+  const statusC = { active:T.active, delayed:T.delayed, scheduled:T.scheduled, completed:T.completedText }[flight.status] || T.textMid;
+  return (
+    <div style={{ position:'fixed', left:x, top:y-10, transform:'translate(-50%,-100%)',
+      background:T.surface2, border:`1px solid ${T.borderMid}`, borderRadius:5,
+      padding:'8px 12px', pointerEvents:'none', zIndex:999,
+      boxShadow:'0 12px 40px rgba(0,0,0,0.45)', minWidth:155 }}>
+      <div style={{ fontFamily:"'JetBrains Mono',monospace", fontWeight:700, fontSize:13, color:T.text, marginBottom:3 }}>
+        {flight.from} → {flight.to}
+      </div>
+      <div style={{ fontSize:10, color:statusC, fontWeight:600, marginBottom:4, letterSpacing:'0.04em' }}>
+        {flight.cs} · {flight.status.toUpperCase()}
+      </div>
+      <div style={{ fontSize:10, color:T.textMid, fontFamily:"'JetBrains Mono',monospace" }}>
+        {fmtHHMM(flight.dep)} – {fmtHHMM(flight.arr)} · {fmtDur(flight.arr-flight.dep)}
+      </div>
+      {flight.delayMin && (
+        <div style={{ fontSize:10, color:T.delayed, marginTop:3 }}>▲ +{flight.delayMin} min delay</div>
+      )}
+    </div>
+  );
+}
+
+// ─── AI SIDEBAR SUMMARY ──────────────────────────────────────────────────────
+function AISidebar({ T, onSelect }) {
+  return (
+    <div style={{ position:'absolute', bottom:14, right:14, width:260, zIndex:20,
+      background:T.surface2, border:`1px solid ${T.aiBorder}`, borderRadius:6,
+      overflow:'hidden', boxShadow:'0 12px 40px rgba(0,0,0,0.35)' }}>
+      <div style={{ padding:'8px 12px', borderBottom:`1px solid ${T.border}`,
+        display:'flex', alignItems:'center', gap:6 }}>
+        <div style={{ fontSize:9, color:T.accent, fontWeight:800, letterSpacing:'0.12em' }}>◈ AI INSIGHTS</div>
+        <div style={{ marginLeft:'auto', width:16, height:16, borderRadius:'50%', background:T.accentBg,
+          border:`1px solid ${T.accent}`, display:'flex', alignItems:'center', justifyContent:'center',
+          fontSize:9, color:T.accent, fontWeight:700 }}>{AI_ALERTS.length}</div>
+      </div>
+      {AI_ALERTS.map(a => {
+        const cfg = aiConfig(a.type, T);
+        const flight = FLIGHTS.find(f => f.id === a.fid);
+        return (
+          <div key={a.id}
+            onClick={() => flight && onSelect(flight)}
+            style={{ padding:'8px 12px', borderBottom:`1px solid ${T.border}`, cursor:'pointer',
+              display:'flex', gap:8, alignItems:'flex-start',
+              transition:'background 0.1s' }}
+            onMouseEnter={e => e.currentTarget.style.background = T.rowHover}
+            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+          >
+            <span style={{ fontSize:12, color:cfg.color, marginTop:1, flexShrink:0 }}>{cfg.icon}</span>
+            <div>
+              <div style={{ fontSize:9, fontWeight:700, color:cfg.color, letterSpacing:'0.07em', marginBottom:2 }}>
+                {a.tail} · {cfg.label}
+              </div>
+              <div style={{ fontSize:10, color:T.textMid, lineHeight:1.45, textWrap:'pretty' }}>{a.msg}</div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ─── APP ─────────────────────────────────────────────────────────────────────
+function App() {
+  const [dark, setDark]             = useState(false);
+  const [zoomIdx, setZoomIdx]       = useState(2);
+  const [filter, setFilter]         = useState('all');
+  const [showAI, setShowAI]         = useState(true);
+  const [selectedFlight, setSel]    = useState(null);
+  const [showAISidebar, setAISide]  = useState(true);
+  const [tip, setTip]               = useState(null);
+
+  const T    = dark ? DARK : LIGHT;
+  const zoom = ZOOMS[zoomIdx];
+
+  const LANE_H  = 64;
+  const RULER_H = 42;
+  const LEFT_W  = 196;
+  const totalW  = zoom.span * zoom.hpx;
+
+  const scrollRef = useRef(null);
+
+  // Restore scroll position from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem('periapsis-scroll');
+    if (saved) {
+      try { const { l } = JSON.parse(saved); if (scrollRef.current) scrollRef.current.scrollLeft = l; }
+      catch(_) {}
+    }
+  }, []);
+
+  // On zoom change, scroll so NOW is centered
+  useEffect(() => {
+    if (!scrollRef.current) return;
+    const nowX = msToX(NOW_TS, zoom.hpx);
+    const cw   = scrollRef.current.clientWidth - LEFT_W;
+    scrollRef.current.scrollLeft = Math.max(0, nowX - cw * 0.4);
+  }, [zoomIdx]);
+
+  const handleScroll = e => {
+    localStorage.setItem('periapsis-scroll', JSON.stringify({ l: e.target.scrollLeft }));
+  };
+
+  const visibleFleet = useMemo(() => {
+    if (filter === 'all') return FLEET;
+    return FLEET.filter(ac => FLIGHTS.some(f => f.tail === ac.tail && f.status === filter));
+  }, [filter]);
+
+  const handleFlightClick = useCallback(f => {
+    setSel(prev => prev?.id === f.id ? null : f);
+    setAISide(false);
+  }, []);
+
+  const handleHover = useCallback((f, e) => {
+    if (!f || !e) { setTip(null); return; }
+    const r = e.currentTarget.getBoundingClientRect();
+    setTip({ flight: f, x: r.left + r.width/2, y: r.top });
+  }, []);
+
+  const totalH = visibleFleet.length * LANE_H;
+
+  return (
+    <div style={{ height:'100vh', display:'flex', flexDirection:'column',
+      background:T.bg, color:T.text, fontFamily:"'Space Grotesk',sans-serif", overflow:'hidden' }}>
+
+      <Header T={T} dark={dark} setDark={setDark}
+        zoomIdx={zoomIdx} setZoomIdx={setZoomIdx}
+        filter={filter} setFilter={setFilter}
+        showAI={showAI} setShowAI={setShowAI} />
+
+      {/* Main layout */}
+      <div style={{ flex:1, display:'flex', overflow:'hidden', position:'relative' }}>
+
+        {/* Scrollable area (both left-sticky col + grid) */}
+        <div ref={scrollRef} onScroll={handleScroll}
+          style={{ flex:1, overflowX:'auto', overflowY:'auto', position:'relative' }}
+          onClick={() => { setSel(null); }}>
+
+          {/* Total canvas */}
+          <div style={{ width: LEFT_W + totalW, minHeight:'100%', position:'relative' }}>
+
+            {/* STICKY TOP ROW: tail-col header + time ruler */}
+            <div style={{ position:'sticky', top:0, zIndex:15, display:'flex',
+              borderBottom:`1px solid ${T.borderMid}` }}>
+              {/* Label col spacer */}
+              <div style={{ width:LEFT_W, flexShrink:0, height:RULER_H,
+                background:T.surface, borderRight:`1px solid ${T.borderMid}`,
+                display:'flex', alignItems:'center', paddingLeft:14 }}>
+                <span style={{ fontSize:9, color:T.textDim, letterSpacing:'0.12em', textTransform:'uppercase' }}>Tail / Type</span>
+              </div>
+              {/* Ruler */}
+              <div style={{ background:T.surface, position:'relative' }}>
+                <TimeRuler T={T} zoom={zoom} RULER_H={RULER_H} totalW={totalW} />
+                {/* NOW indicator top marker */}
+                <div style={{ position:'absolute', top:0, left: msToX(NOW_TS, zoom.hpx), bottom:0,
+                  width:1, background:T.now, opacity:0.6, pointerEvents:'none',
+                  boxShadow:`0 0 5px ${T.now}80` }} />
+              </div>
+            </div>
+
+            {/* LANES ROW */}
+            <div style={{ display:'flex' }}>
+              {/* LEFT STICKY COLUMN */}
+              <div style={{ position:'sticky', left:0, width:LEFT_W, flexShrink:0, zIndex:10,
+                background:T.surface, borderRight:`1px solid ${T.borderMid}` }}>
+                {visibleFleet.map((ac, i) => (
+                  <LaneLabel key={ac.tail} ac={ac} T={T} LANE_H={LANE_H}
+                    isAlt={i%2===1} selectedTail={selectedFlight?.tail} />
+                ))}
+              </div>
+
+              {/* GRID */}
+              <div style={{ width:totalW, position:'relative' }}>
+                {/* Background grid lines */}
+                <GridLines T={T} zoom={zoom} totalW={totalW} totalH={totalH} />
+                {/* NOW line */}
+                <NowLine T={T} zoom={zoom} totalH={totalH} />
+                {/* Swim lanes */}
+                {visibleFleet.map((ac, i) => (
+                  <SwimLane key={ac.tail} ac={ac} T={T} zoom={zoom} LANE_H={LANE_H}
+                    isAlt={i%2===1} selectedFlight={selectedFlight} showAI={showAI}
+                    onFlightClick={handleFlightClick} onHover={handleHover} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Detail panel */}
+        {selectedFlight && (
+          <DetailPanel T={T} flight={selectedFlight} onClose={() => setSel(null)} />
+        )}
+
+        {/* AI sidebar */}
+        {showAI && showAISidebar && !selectedFlight && (
+          <AISidebar T={T} onSelect={f => { setSel(f); setAISide(false); }} />
+        )}
+
+        {/* AI sidebar toggle button */}
+        {showAI && !selectedFlight && (
+          <button onClick={() => setAISide(v => !v)} style={{
+            position:'absolute', bottom:14, right:14,
+            display: showAISidebar ? 'none' : 'flex',
+            alignItems:'center', gap:6,
+            padding:'6px 12px', borderRadius:4, cursor:'pointer',
+            border:`1px solid ${T.aiBorder}`, background:T.accentBg,
+            color:T.accent, fontSize:10, fontWeight:700, letterSpacing:'0.08em',
+            fontFamily:"'JetBrains Mono',monospace",
+          }}>◈ {AI_ALERTS.length} AI INSIGHTS</button>
+        )}
+      </div>
+
+      <Tooltip T={T} tip={tip} />
+
+      {/* Legend bar */}
+      <div style={{ height:30, background:T.surface, borderTop:`1px solid ${T.border}`,
+        display:'flex', alignItems:'center', paddingInline:14, gap:18, flexShrink:0 }}>
+        {[
+          { label:'Active',      color:T.active },
+          { label:'Delayed',     color:T.delayed },
+          { label:'Scheduled',   color:T.scheduled },
+          { label:'Completed',   color:T.completedText },
+          { label:'Maintenance', color:T.mxSched },
+          { label:'AOG',         color:T.mxUnsched },
+        ].map(({ label, color }) => (
+          <div key={label} style={{ display:'flex', alignItems:'center', gap:5 }}>
+            <div style={{ width:8, height:8, borderRadius:1, background:color }} />
+            <span style={{ fontSize:9, color:T.textMid, letterSpacing:'0.05em' }}>{label}</span>
+          </div>
+        ))}
+        <div style={{ marginLeft:'auto', fontSize:9, color:T.textDim, fontFamily:"'JetBrains Mono',monospace", letterSpacing:'0.06em' }}>
+          {visibleFleet.length} AIRCRAFT · {FLIGHTS.filter(f => visibleFleet.some(a=>a.tail===f.tail)).length} OPERATIONS
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

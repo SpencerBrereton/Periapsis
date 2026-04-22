@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+@font-face {
+  font-family: 'Roboto';
+  src: url('../fonts/Roboto-VariableFont_wdth_wght.ttf') format('truetype');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #060810; font-family: 'JetBrains Mono', monospace; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; align-items: center; gap: 14px; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.meta { font-size: 9px; color: rgba(255,255,255,0.2); letter-spacing: 0.06em; width: 130px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="meta">tail · 11px · 600</div>
+    <div style="font-size:11px;font-weight:600;color:#d8e4f2;letter-spacing:0.05em">N412UA</div>
+    <div style="font-size:11px;font-weight:600;color:#d8e4f2;letter-spacing:0.05em">N567AA</div>
+    <div style="font-size:11px;font-weight:600;color:#d8e4f2;letter-spacing:0.05em">N891DL</div>
+    <div style="font-size:11px;font-weight:600;color:#d8e4f2;letter-spacing:0.05em">N234SW</div>
+  </div>
+  <div class="row">
+    <div class="meta">callsign · 10px · 700</div>
+    <div style="font-size:10px;font-weight:700;color:#00ccf5;letter-spacing:0.04em">UAL233</div>
+    <div style="font-size:10px;font-weight:700;color:#3b80f0;letter-spacing:0.04em">AAL201</div>
+    <div style="font-size:10px;font-weight:700;color:#e8920a;letter-spacing:0.04em">DAL334</div>
+    <div style="font-size:10px;font-weight:700;color:#4a5a70;letter-spacing:0.04em">SWA788</div>
+  </div>
+  <div class="row">
+    <div class="meta">route · 10px · 700</div>
+    <div style="font-size:10px;font-weight:700;color:#00ccf5;letter-spacing:0.04em">SFO→DEN</div>
+    <div style="font-size:10px;font-weight:700;color:#e8920a;letter-spacing:0.04em">MIA→DFW</div>
+    <div style="font-size:10px;font-weight:700;color:#3b80f0;letter-spacing:0.04em">JFK→LHR</div>
+    <div style="font-size:10px;font-weight:700;color:#4a5a70;letter-spacing:0.04em">ORD→LAX</div>
+  </div>
+  <div class="row">
+    <div class="meta">time · 10px · 500</div>
+    <div style="font-size:10px;font-weight:500;color:#7a8ea8">06:10Z</div>
+    <div style="font-size:10px;font-weight:500;color:#7a8ea8">11:15Z</div>
+    <div style="font-size:10px;font-weight:500;color:#7a8ea8">14:23Z</div>
+    <div style="font-size:10px;font-weight:500;color:#7a8ea8">18:10Z</div>
+  </div>
+  <div class="row">
+    <div class="meta">duration · 10px · 500</div>
+    <div style="font-size:10px;font-weight:500;color:#7a8ea8">2h 35m</div>
+    <div style="font-size:10px;font-weight:500;color:#7a8ea8">8h 0m</div>
+    <div style="font-size:10px;font-weight:500;color:#e8920a">+45 min</div>
+    <div style="font-size:10px;font-weight:500;color:#7a8ea8">1h 25m</div>
+  </div>
+  <div class="row" style="border:none">
+    <div class="meta">aircraft type · 9px</div>
+    <div style="font-size:9px;color:#354050">B737-800</div>
+    <div style="font-size:9px;color:#354050">A320-200</div>
+    <div style="font-size:9px;color:#354050">B787-9</div>
+    <div style="font-size:9px;color:#354050">B777-200ER</div>
+  </div>
+  <!-- Font pairing label (Roboto UI context) -->
+  <div class="row" style="border:none;margin-top:4px;gap:6px">
+    <div class="meta">UI label · Roboto</div>
+    <div style="font-family:'Roboto',sans-serif;font-size:10px;font-weight:600;color:#7a8ea8;letter-spacing:0.04em">Active</div>
+    <div style="font-family:'Roboto',sans-serif;font-size:10px;font-weight:600;color:#e8920a;letter-spacing:0.04em">Delayed</div>
+    <div style="font-family:'Roboto',sans-serif;font-size:9px;font-weight:600;color:#354050;letter-spacing:0.12em;text-transform:uppercase">LIVE · 14:23Z</div>
+  </div>
+</body>
+</html>

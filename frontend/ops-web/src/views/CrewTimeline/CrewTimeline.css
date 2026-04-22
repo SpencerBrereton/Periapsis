@@ -13,7 +13,6 @@
   justify-content: space-between;
   align-items: center;
   background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(10px);
 }
 
 .timeline-grid {
@@ -137,21 +136,23 @@
 .block-flight {
   height: 60px;
   top: 10px;
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  background: rgba(0, 204, 245, 0.16);
+  border: 1px solid rgba(0, 204, 245, 0.3);
   color: white;
   box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
 .block-flight.status-delayed {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
+  background: rgba(232, 146, 10, 0.18);
+  border-color: rgba(232, 146, 10, 0.32);
 }
 
 .block-reserve {
   height: 60px;
   top: 10px;
   background: transparent;
-  border: 2px dashed rgba(168, 85, 247, 0.5);
-  color: #a855f7;
+  border: 2px dashed rgba(124, 110, 245, 0.5);
+  color: var(--violet);
 }
 
 .block-short {

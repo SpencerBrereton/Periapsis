@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #060810; font-family: 'Space Grotesk', sans-serif; padding: 20px; }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.swatch { border-radius: 4px; height: 52px; display: flex; flex-direction: column; justify-content: flex-end; padding: 6px 8px; }
+.label { font-size: 9px; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; font-family: 'JetBrains Mono', monospace; margin-top: 3px; }
+.hex   { font-size: 9px; color: rgba(255,255,255,0.35); font-family: 'JetBrains Mono', monospace; }
+.section { margin-bottom: 12px; }
+.section-title { font-size: 9px; color: rgba(255,255,255,0.2); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+</style>
+</head>
+<body>
+<div class="section">
+  <div class="section-title">Backgrounds</div>
+  <div class="grid">
+    <div class="swatch" style="background:#060810; border: 1px solid rgba(255,255,255,0.08);">
+      <div class="label">bg</div><div class="hex">#060810</div>
+    </div>
+    <div class="swatch" style="background:#0b0e16;">
+      <div class="label">surface</div><div class="hex">#0b0e16</div>
+    </div>
+    <div class="swatch" style="background:#0f1420;">
+      <div class="label">surface-2</div><div class="hex">#0f1420</div>
+    </div>
+    <div class="swatch" style="background:#141a28;">
+      <div class="label">surface-3</div><div class="hex">#141a28</div>
+    </div>
+    <div class="swatch" style="background:#1a2236;">
+      <div class="label">surface-4</div><div class="hex">#1a2236</div>
+    </div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-title">Accents</div>
+  <div class="grid">
+    <div class="swatch" style="background:#00ccf5;">
+      <div class="label" style="color:rgba(0,0,0,0.6)">accent</div><div class="hex" style="color:rgba(0,0,0,0.4)">#00ccf5</div>
+    </div>
+    <div class="swatch" style="background:rgba(0,204,245,0.14); border: 1px solid #00ccf5;">
+      <div class="label">accent-bg</div><div class="hex">#00ccf5·14</div>
+    </div>
+    <div class="swatch" style="background:#7c6ef5;">
+      <div class="label" style="color:rgba(255,255,255,0.8)">violet</div><div class="hex" style="color:rgba(255,255,255,0.6)">#7c6ef5</div>
+    </div>
+    <div class="swatch" style="background:rgba(124,110,245,0.18); border: 1px solid #7c6ef5;">
+      <div class="label">violet-bg</div><div class="hex">#7c6ef5·18</div>
+    </div>
+    <div class="swatch" style="background:#50d090;">
+      <div class="label" style="color:rgba(0,0,0,0.6)">optimize</div><div class="hex" style="color:rgba(0,0,0,0.4)">#50d090</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

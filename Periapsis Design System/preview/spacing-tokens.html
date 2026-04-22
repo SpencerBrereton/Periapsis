@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #060810; font-family: 'Space Grotesk', sans-serif; padding: 18px 20px; }
+.row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.label { font-size: 9px; color: rgba(255,255,255,0.2); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; width: 80px; flex-shrink: 0; }
+.bar { border-radius: 2px; height: 8px; }
+.r-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+  <!-- Spacing scale -->
+  <div style="margin-bottom:16px">
+    <div style="font-size:9px;color:rgba(255,255,255,0.15);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;font-family:'JetBrains Mono',monospace">Spacing Scale (4px grid)</div>
+    <div class="row"><div class="label">space-1 · 4px</div><div class="bar" style="width:4px;background:#00ccf5;opacity:0.6"></div></div>
+    <div class="row"><div class="label">space-2 · 8px</div><div class="bar" style="width:8px;background:#00ccf5;opacity:0.6"></div></div>
+    <div class="row"><div class="label">space-3 · 12px</div><div class="bar" style="width:12px;background:#00ccf5;opacity:0.6"></div></div>
+    <div class="row"><div class="label">space-4 · 16px</div><div class="bar" style="width:16px;background:#00ccf5;opacity:0.6"></div></div>
+    <div class="row"><div class="label">space-6 · 24px</div><div class="bar" style="width:24px;background:#00ccf5;opacity:0.6"></div></div>
+    <div class="row"><div class="label">space-8 · 32px</div><div class="bar" style="width:32px;background:#00ccf5;opacity:0.6"></div></div>
+    <div class="row" style="margin-bottom:0"><div class="label">space-16 · 64px</div><div class="bar" style="width:64px;background:#00ccf5;opacity:0.6"></div></div>
+  </div>
+  <!-- Radius scale -->
+  <div>
+    <div style="font-size:9px;color:rgba(255,255,255,0.15);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;font-family:'JetBrains Mono',monospace">Border Radius</div>
+    <div style="display:flex;gap:14px;align-items:flex-end">
+      <div style="text-align:center">
+        <div style="width:28px;height:28px;background:rgba(0,204,245,0.12);border:1px solid rgba(0,204,245,0.3);border-radius:3px;margin-bottom:5px"></div>
+        <div style="font-size:8px;color:rgba(255,255,255,0.2);font-family:'JetBrains Mono',monospace">3px</div>
+        <div style="font-size:8px;color:rgba(255,255,255,0.1);font-family:'JetBrains Mono',monospace">blocks</div>
+      </div>
+      <div style="text-align:center">
+        <div style="width:36px;height:36px;background:rgba(0,204,245,0.12);border:1px solid rgba(0,204,245,0.3);border-radius:5px;margin-bottom:5px"></div>
+        <div style="font-size:8px;color:rgba(255,255,255,0.2);font-family:'JetBrains Mono',monospace">5px</div>
+        <div style="font-size:8px;color:rgba(255,255,255,0.1);font-family:'JetBrains Mono',monospace">panels</div>
+      </div>
+      <div style="text-align:center">
+        <div style="width:44px;height:44px;background:rgba(0,204,245,0.12);border:1px solid rgba(0,204,245,0.3);border-radius:8px;margin-bottom:5px"></div>
+        <div style="font-size:8px;color:rgba(255,255,255,0.2);font-family:'JetBrains Mono',monospace">8px</div>
+        <div style="font-size:8px;color:rgba(255,255,255,0.1);font-family:'JetBrains Mono',monospace">modals</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

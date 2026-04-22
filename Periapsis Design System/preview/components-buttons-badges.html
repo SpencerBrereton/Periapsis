@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #060810; font-family: 'Space Grotesk', sans-serif; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+btn { display: block; }
+</style>
+</head>
+<body>
+  <!-- Primary button -->
+  <button style="padding:6px 14px;border-radius:3px;border:1px solid #00ccf5;background:rgba(0,204,245,0.1);color:#00ccf5;font-size:11px;font-weight:600;letter-spacing:0.05em;font-family:'Space Grotesk',sans-serif;cursor:pointer">AI LAYER</button>
+
+  <!-- Secondary button -->
+  <button style="padding:6px 14px;border-radius:3px;border:1px solid rgba(255,255,255,0.09);background:transparent;color:#7a8ea8;font-size:11px;font-weight:600;letter-spacing:0.05em;font-family:'Space Grotesk',sans-serif;cursor:pointer">EXPORT</button>
+
+  <!-- Zoom chip active -->
+  <button style="width:34px;height:26px;border-radius:3px;border:1px solid #00ccf5;background:rgba(0,204,245,0.1);color:#00ccf5;font-size:9px;font-weight:700;font-family:'JetBrains Mono',monospace;cursor:pointer">24H</button>
+
+  <!-- Zoom chip inactive -->
+  <button style="width:34px;height:26px;border-radius:3px;border:1px solid rgba(255,255,255,0.09);background:transparent;color:#7a8ea8;font-size:9px;font-weight:700;font-family:'JetBrains Mono',monospace;cursor:pointer">6H</button>
+
+  <!-- Filter chip active delayed -->
+  <button style="padding:3px 9px;border-radius:3px;border:1px solid #e8920a;background:rgba(232,146,10,0.1);color:#e8920a;font-size:10px;font-weight:600;letter-spacing:0.04em;font-family:'Space Grotesk',sans-serif;cursor:pointer">Delayed</button>
+
+  <!-- Filter chip active active -->
+  <button style="padding:3px 9px;border-radius:3px;border:1px solid #00ccf5;background:rgba(0,204,245,0.1);color:#00ccf5;font-size:10px;font-weight:600;letter-spacing:0.04em;font-family:'Space Grotesk',sans-serif;cursor:pointer">Active</button>
+
+  <!-- Filter chip inactive -->
+  <button style="padding:3px 9px;border-radius:3px;border:1px solid rgba(255,255,255,0.09);background:transparent;color:#7a8ea8;font-size:10px;font-weight:600;letter-spacing:0.04em;font-family:'Space Grotesk',sans-serif;cursor:pointer">Scheduled</button>
+
+  <!-- Close button -->
+  <button style="width:26px;height:26px;border-radius:3px;border:1px solid rgba(255,255,255,0.09);background:transparent;color:#7a8ea8;font-size:12px;font-family:'Space Grotesk',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
+
+  <!-- Live badge -->
+  <div style="display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:3px;background:rgba(0,204,245,0.06);border:1px solid rgba(0,204,245,0.15)">
+    <div style="width:5px;height:5px;border-radius:50%;background:#00ccf5"></div>
+    <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#7a8ea8;letter-spacing:0.05em">LIVE · 14:23Z</span>
+  </div>
+
+  <!-- Status badge active -->
+  <div style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:3px;border:1px solid #00ccf5;background:rgba(0,204,245,0.12)">
+    <div style="width:5px;height:5px;border-radius:50%;background:#00ccf5"></div>
+    <span style="font-size:10px;font-weight:700;color:#00ccf5;text-transform:uppercase;letter-spacing:0.08em">Active</span>
+  </div>
+
+  <!-- Status badge delayed -->
+  <div style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:3px;border:1px solid #e8920a;background:rgba(232,146,10,0.12)">
+    <div style="width:5px;height:5px;border-radius:50%;background:#e8920a"></div>
+    <span style="font-size:10px;font-weight:700;color:#e8920a;text-transform:uppercase;letter-spacing:0.08em">Delayed</span>
+    <span style="font-size:10px;color:#e8920a">+45min</span>
+  </div>
+</body>
+</html>

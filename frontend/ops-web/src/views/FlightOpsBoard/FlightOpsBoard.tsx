@@ -29,7 +29,6 @@ export default function FlightOpsBoard() {
   const [rowData, setRowData] = useState<Flight[]>([]);
   const [sorting, setSorting] = useState<SortingState>([{ id: 'estimated_departure_utc', desc: false }]);
 
-  // ── Queries ────────────────────────────────────────────────
   const flightsQuery = useQuery({
     queryKey: ['flights'],
     queryFn: () => get<Flight[]>('/platform/v1/flights'),
@@ -40,7 +39,6 @@ export default function FlightOpsBoard() {
     queryFn: () => get<Alert[]>('/platform/v1/alerts'),
   });
 
-  // ── Real-time Updates ──────────────────────────────────────
   const { lastMessage } = useWebSocket();
 
   useEffect(() => {
@@ -50,13 +48,12 @@ export default function FlightOpsBoard() {
     }
   }, [lastMessage]);
 
-  // ── Setup Row Data ─────────────────────────────────────────
   useEffect(() => {
     if (flightsQuery.data) {
       const enriched = flightsQuery.data.map((f) => ({
         ...f,
         active_alerts: (alertsQuery.data || []).filter(
-          (a) => a.entity_type === 'flight' && a.entity_id === f.id && a.status !== 'ACKNOWLEDGED'
+          (a) => a.entity_type === 'flight' && a.entity_id === f.id && a.status !== 'ACKNOWLEDGED',
         ),
         crew_count: 2,
       }));
@@ -64,7 +61,6 @@ export default function FlightOpsBoard() {
     }
   }, [flightsQuery.data, alertsQuery.data]);
 
-  // ── Off-thread Sort (Requirement 1.3.6) ───────────────
   const handleSortChange = useCallback(
     async (newSorting: SortingState) => {
       setSorting(newSorting);
@@ -83,10 +79,9 @@ export default function FlightOpsBoard() {
         setRowData(result.result as Flight[]);
       }
     },
-    [rowData]
+    [rowData],
   );
 
-  // ── Column Definitions ─────────────────────────────────────
   const columns = useMemo(
     () => [
       columnHelper.accessor('active_alerts', {
@@ -97,7 +92,7 @@ export default function FlightOpsBoard() {
       }),
       columnHelper.accessor('flight_number', {
         header: 'Flight',
-        cell: (info) => <span style={{ fontWeight: 'bold' }}>{info.getValue()}</span>,
+        cell: (info) => <span className="text-main">{info.getValue()}</span>,
       }),
       columnHelper.accessor('origin', { header: 'Org', size: 70 }),
       columnHelper.accessor('destination', { header: 'Dest', size: 70 }),
@@ -111,23 +106,17 @@ export default function FlightOpsBoard() {
           const val = info.getValue();
           const std = info.row.original.scheduled_departure_utc;
           const isDelayed = val !== std;
-          return (
-            <span style={isDelayed ? { color: 'var(--warning)', fontWeight: 'bold' } : {}}>
-              {val?.slice(11, 16) + 'Z'}
-            </span>
-          );
+          return <span className={isDelayed ? 'text-highlight' : ''}>{val?.slice(11, 16) + 'Z'}</span>;
         },
       }),
       columnHelper.accessor('status', {
         header: 'Status',
-        cell: (info) => (
-          <span className={`status-pill status-${info.getValue().toLowerCase()}`}>{info.getValue()}</span>
-        ),
+        cell: (info) => <span className={`status-pill status-${info.getValue().toLowerCase()}`}>{info.getValue()}</span>,
       }),
       columnHelper.accessor('aircraft_id', { header: 'Aircraft' }),
       columnHelper.accessor('crew_count', { header: 'Crew', size: 60 }),
     ],
-    []
+    [],
   );
 
   const filteredData = useMemo(() => {
@@ -149,7 +138,6 @@ export default function FlightOpsBoard() {
 
   const { rows } = table.getRowModel();
 
-  // Virtualization
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
     getScrollElement: () => tableContainerRef.current,
@@ -162,25 +150,18 @@ export default function FlightOpsBoard() {
       <div className="view-header">
         <div className="view-title-group">
           <h1 className="view-title">Flight Ops Board</h1>
-          <span className="view-subtitle">Live fleet status (TanStack Edition)</span>
+          <span className="view-subtitle">Live fleet state and release control</span>
         </div>
 
         <div className="toolbar">
-          <button
-            className={`toolbar-btn ${alertsOnly ? 'toolbar-btn-active' : ''}`}
-            onClick={() => setAlertsOnly((prev) => !prev)}
-          >
-            ⚠️ Alerts Only
+          <button className={`toolbar-btn ${alertsOnly ? 'toolbar-btn-active' : ''}`} onClick={() => setAlertsOnly((prev) => !prev)} type="button">
+            ALERTS ONLY
           </button>
-          <span className="badge badge-neutral">{filteredData.length} flights</span>
+          <span className="badge badge-neutral">{filteredData.length} FLIGHTS</span>
         </div>
       </div>
 
-      <div
-        ref={tableContainerRef}
-        className="tanstack-table-wrapper"
-        style={{ height: 'calc(100vh - 220px)', overflow: 'auto' }}
-      >
+      <div ref={tableContainerRef} className="tanstack-table-wrapper" style={{ height: 'calc(100vh - 220px)', overflow: 'auto' }}>
         <table className="data-table">
           <thead style={{ position: 'sticky', top: 0, zIndex: 1, backgroundColor: 'var(--bg-surface)' }}>
             {table.getHeaderGroups().map((headerGroup) => (

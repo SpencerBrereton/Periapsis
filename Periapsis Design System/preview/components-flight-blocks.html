@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #060810; font-family: 'Space Grotesk', sans-serif; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+.block { border-radius: 3px; padding: 6px 10px; display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; font-family: 'JetBrains Mono', monospace; }
+.bar { width: 2px; height: 22px; border-radius: 1px; flex-shrink: 0; }
+.inner { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+.route { font-size: 10px; font-weight: 700; color: inherit; white-space: nowrap; }
+.cs    { font-size: 9px; opacity: 0.65; white-space: nowrap; }
+.mx { border-radius: 3px; padding: 5px 10px; font-size: 9px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; display: flex; align-items: center; gap: 5px; }
+</style>
+</head>
+<body>
+  <!-- Active -->
+  <div class="block" style="background:rgba(0,204,245,0.14);border:1px solid #00ccf5;color:#00ccf5;box-shadow:0 0 10px rgba(0,204,245,0.35)">
+    <div class="bar" style="background:#00ccf5"></div>
+    <div class="inner"><div class="route">SFO→DEN</div><div class="cs">UAL233</div></div>
+  </div>
+  <!-- Scheduled -->
+  <div class="block" style="background:rgba(59,128,240,0.14);border:1px solid #3b80f0;color:#3b80f0">
+    <div class="bar" style="background:#3b80f0"></div>
+    <div class="inner"><div class="route">DEN→ORD</div><div class="cs">UAL778</div></div>
+  </div>
+  <!-- Delayed -->
+  <div class="block" style="background:rgba(232,146,10,0.16);border:1px solid #e8920a;color:#e8920a;box-shadow:0 0 8px rgba(232,146,10,0.3)">
+    <div class="bar" style="background:#e8920a"></div>
+    <div class="inner"><div class="route">MIA→DFW</div><div class="cs">AAL201 ▲</div></div>
+  </div>
+  <!-- Completed -->
+  <div class="block" style="background:#111825;border:1px solid rgba(255,255,255,0.09);color:#4a5a70">
+    <div class="bar" style="background:#4a5a70"></div>
+    <div class="inner"><div class="route">JFK→MIA</div><div class="cs">AAL567</div></div>
+  </div>
+  <!-- MX scheduled -->
+  <div class="mx" style="background:rgba(102,85,212,0.18);border:1px solid #6655d4;color:#6655d4">
+    ⚙ Line Check
+  </div>
+  <!-- MX AOG -->
+  <div class="mx" style="background:rgba(212,68,68,0.16);border:1px solid #d44444;color:#d44444">
+    ⚡ AOG Repair
+  </div>
+  <!-- AI band indicator -->
+  <div style="border-radius:3px;padding:5px 10px;background:rgba(0,204,245,0.04);border-left:1.5px dashed #00ccf5;border-right:1.5px dashed #00ccf5;font-size:9px;color:#00ccf5;font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:0.08em">
+    ◈ AI · CONFLICT
+  </div>
+</body>
+</html>

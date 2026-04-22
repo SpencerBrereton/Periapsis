@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #060810; font-family: 'Space Grotesk', sans-serif; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; gap: 8px; }
+.chip { border-radius: 3px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.name { font-size: 9px; letter-spacing: 0.08em; font-family: 'JetBrains Mono', monospace; opacity: 0.65; }
+.val  { font-size: 9px; font-family: 'JetBrains Mono', monospace; opacity: 0.4; }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 3px; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; }
+.dot { width: 5px; height: 5px; border-radius: 50%; }
+</style>
+</head>
+<body>
+<!-- Status colors -->
+<div class="row">
+  <div class="chip" style="background:rgba(0,204,245,0.14); border:1px solid #00ccf5;">
+    <div class="badge" style="color:#00ccf5;"><div class="dot" style="background:#00ccf5;"></div>ACTIVE</div>
+    <div class="name" style="color:#00ccf5;">status-active</div>
+    <div class="val" style="color:#00ccf5;">#00ccf5</div>
+  </div>
+  <div class="chip" style="background:rgba(59,128,240,0.14); border:1px solid #3b80f0;">
+    <div class="badge" style="color:#3b80f0;"><div class="dot" style="background:#3b80f0;"></div>SCHEDULED</div>
+    <div class="name" style="color:#3b80f0;">status-scheduled</div>
+    <div class="val" style="color:#3b80f0;">#3b80f0</div>
+  </div>
+  <div class="chip" style="background:rgba(232,146,10,0.16); border:1px solid #e8920a;">
+    <div class="badge" style="color:#e8920a;"><div class="dot" style="background:#e8920a;"></div>DELAYED</div>
+    <div class="name" style="color:#e8920a;">status-delayed</div>
+    <div class="val" style="color:#e8920a;">#e8920a</div>
+  </div>
+</div>
+<div class="row">
+  <div class="chip" style="background:#111825; border:1px solid rgba(255,255,255,0.09);">
+    <div class="badge" style="color:#4a5a70;"><div class="dot" style="background:#4a5a70;"></div>COMPLETED</div>
+    <div class="name" style="color:#4a5a70;">status-completed</div>
+    <div class="val" style="color:#4a5a70;">#111825</div>
+  </div>
+  <div class="chip" style="background:rgba(212,68,68,0.16); border:1px solid #d44444;">
+    <div class="badge" style="color:#d44444;"><div class="dot" style="background:#d44444;"></div>AOG / CRITICAL</div>
+    <div class="name" style="color:#d44444;">status-critical</div>
+    <div class="val" style="color:#d44444;">#d44444</div>
+  </div>
+  <div class="chip" style="background:rgba(102,85,212,0.18); border:1px solid #6655d4;">
+    <div class="badge" style="color:#6655d4;"><div class="dot" style="background:#6655d4;"></div>MAINTENANCE</div>
+    <div class="name" style="color:#6655d4;">mx-scheduled</div>
+    <div class="val" style="color:#6655d4;">#6655d4</div>
+  </div>
+</div>
+</body>
+</html>

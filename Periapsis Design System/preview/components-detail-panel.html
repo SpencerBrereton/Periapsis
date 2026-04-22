@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #060810; font-family: 'Space Grotesk', sans-serif; padding: 18px 20px; }
+.panel { background: #0b0e16; border-radius: 5px; overflow: hidden; width: 260px; border: 1px solid rgba(255,255,255,0.09); }
+.panel-header { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: flex-start; }
+.panel-body { padding: 14px; }
+.field { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.field:last-child { border-bottom: none; }
+.field-label { font-size: 10px; color: #354050; }
+.field-val { font-size: 11px; font-family: 'JetBrains Mono', monospace; color: #d8e4f2; font-weight: 500; }
+.ai-box { margin-top: 10px; padding: 9px 11px; border-radius: 5px; border: 1px solid rgba(0,204,245,0.25); background: rgba(0,204,245,0.05); }
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <div style="font-size:9px;color:#354050;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:3px">Flight Detail</div>
+      <div style="font-size:18px;font-weight:700;font-family:'JetBrains Mono',monospace;color:#d8e4f2;letter-spacing:0.04em">UAL233</div>
+    </div>
+    <div style="width:24px;height:24px;border-radius:3px;border:1px solid rgba(255,255,255,0.09);display:flex;align-items:center;justify-content:center;color:#7a8ea8;font-size:11px;cursor:pointer">✕</div>
+  </div>
+  <div class="panel-body">
+    <!-- Route -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div style="text-align:center">
+        <div style="font-size:20px;font-weight:700;font-family:'JetBrains Mono',monospace;color:#d8e4f2">SFO</div>
+        <div style="font-size:9px;color:#354050;font-family:'JetBrains Mono',monospace;margin-top:2px">11:45Z</div>
+      </div>
+      <div style="flex:1;height:1px;background:rgba(255,255,255,0.09);margin-inline:8px;position:relative">
+        <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#0b0e16;padding-inline:3px;font-size:11px;color:#7a8ea8">✈</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:20px;font-weight:700;font-family:'JetBrains Mono',monospace;color:#d8e4f2">DEN</div>
+        <div style="font-size:9px;color:#354050;font-family:'JetBrains Mono',monospace;margin-top:2px">14:20Z</div>
+      </div>
+    </div>
+    <!-- Status -->
+    <div style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:3px;border:1px solid #00ccf5;background:rgba(0,204,245,0.12);margin-bottom:12px">
+      <div style="width:5px;height:5px;border-radius:50%;background:#00ccf5"></div>
+      <span style="font-size:10px;font-weight:700;color:#00ccf5;text-transform:uppercase;letter-spacing:0.08em">Active</span>
+    </div>
+    <!-- Fields -->
+    <div class="field"><span class="field-label">Tail Number</span><span class="field-val">N412UA</span></div>
+    <div class="field"><span class="field-label">Aircraft Type</span><span class="field-val">B737-800</span></div>
+    <div class="field"><span class="field-label">Gate</span><span class="field-val">D7</span></div>
+    <div class="field"><span class="field-label">Block Time</span><span class="field-val">2h 35m</span></div>
+    <!-- AI insight -->
+    <div class="ai-box">
+      <div style="font-size:9px;color:#00ccf5;font-weight:800;letter-spacing:0.12em;margin-bottom:5px">◈ AI · OPTIMIZE</div>
+      <div style="font-size:10px;color:#7a8ea8;line-height:1.5">Advance departure 20 min to avoid ARTCC flow restriction window.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

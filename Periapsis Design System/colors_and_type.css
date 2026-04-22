@@ -1,0 +1,306 @@
+/**
+ * Periapsis Design System — Colors & Typography
+ * AI-Powered Flight Operations Management Platform
+ * ─────────────────────────────────────────────────
+ * Usage: import this file into any HTML/CSS artifact
+ * All values are CSS custom properties (vars).
+ */
+
+/* ═══════════════════════════════════════════════════
+   TYPOGRAPHY
+   Primary: Roboto (display, UI, body) — brand font
+   Monospace: JetBrains Mono (data, numerics, code)
+   ═══════════════════════════════════════════════════ */
+
+/* Brand fonts — local variable font files */
+@font-face {
+  font-family: 'Roboto';
+  src: url('fonts/Roboto-VariableFont_wdth_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('fonts/Roboto-Italic-VariableFont_wdth_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* JetBrains Mono — monospace for data/numerics */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* Font families */
+  --font-display:   'Roboto', system-ui, sans-serif;
+  --font-body:      'Roboto', system-ui, sans-serif;
+  --font-mono:      'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+  --font-ui:        'Roboto', system-ui, sans-serif;
+
+  /* Type scale */
+  --text-2xs:  9px;
+  --text-xs:  10px;
+  --text-sm:  11px;
+  --text-base: 13px;
+  --text-md:  15px;
+  --text-lg:  18px;
+  --text-xl:  22px;
+  --text-2xl: 28px;
+  --text-3xl: 36px;
+  --text-4xl: 48px;
+
+  /* Font weights */
+  --fw-light:   300;
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold:600;
+  --fw-bold:    700;
+
+  /* Letter spacing */
+  --ls-tight:   -0.01em;
+  --ls-normal:   0em;
+  --ls-wide:     0.04em;
+  --ls-wider:    0.08em;
+  --ls-widest:   0.13em;
+
+  /* Line heights */
+  --lh-tight: 1.2;
+  --lh-snug:  1.35;
+  --lh-normal:1.5;
+  --lh-loose: 1.65;
+
+  /* ═══════════════════════════════════════════════
+     SEMANTIC TYPOGRAPHY ROLES
+     ═══════════════════════════════════════════════ */
+
+  /* Page / section headings */
+  --h1-size: var(--text-3xl);  --h1-weight: var(--fw-bold);    --h1-ls: var(--ls-tight);
+  --h2-size: var(--text-2xl);  --h2-weight: var(--fw-semibold); --h2-ls: var(--ls-tight);
+  --h3-size: var(--text-xl);   --h3-weight: var(--fw-semibold); --h3-ls: var(--ls-normal);
+  --h4-size: var(--text-lg);   --h4-weight: var(--fw-medium);   --h4-ls: var(--ls-normal);
+
+  /* Body copy */
+  --body-size: var(--text-base); --body-weight: var(--fw-regular); --body-lh: var(--lh-normal);
+  --body-sm-size: var(--text-sm);
+
+  /* Data / operational labels */
+  --label-size: var(--text-xs);  --label-weight: var(--fw-semibold); --label-ls: var(--ls-widest);
+  --data-size:  var(--text-sm);  --data-weight:  var(--fw-medium);   --data-ls:  var(--ls-wide);
+
+  /* Tail numbers / callsigns (monospaced) */
+  --tail-font:   var(--font-mono);
+  --tail-size:   var(--text-sm);
+  --tail-weight: var(--fw-semibold);
+  --tail-ls:     0.05em;
+
+  /* Time readouts */
+  --time-font:   var(--font-mono);
+  --time-size:   var(--text-xs);
+  --time-weight: var(--fw-medium);
+}
+
+/* ═══════════════════════════════════════════════════
+   COLOR SYSTEM — DARK MODE (default)
+   ═══════════════════════════════════════════════════ */
+:root,
+[data-theme="dark"] {
+  /* ── Backgrounds ── */
+  --bg:        #060810;     /* App background — near-black with blue undertone */
+  --surface:   #0b0e16;     /* Primary card / panel surface */
+  --surface-2: #0f1420;     /* Elevated surface (hover, nested) */
+  --surface-3: #141a28;     /* Highest elevation surface */
+
+  /* ── Borders ── */
+  --border:       rgba(255,255,255,0.05);   /* Subtle dividers */
+  --border-mid:   rgba(255,255,255,0.09);   /* Standard borders */
+  --border-hi:    rgba(255,255,255,0.18);   /* Strong borders, focus rings */
+
+  /* ── Foregrounds ── */
+  --fg:       #d8e4f2;   /* Primary text */
+  --fg-mid:   #7a8ea8;   /* Secondary text / metadata */
+  --fg-dim:   #354050;   /* Placeholder / disabled */
+
+  /* ── Accent (Electric Cyan) ── */
+  --accent:       #00ccf5;
+  --accent-bg:    rgba(0,204,245,0.10);
+  --accent-glow:  0 0 12px rgba(0,204,245,0.40);
+  --accent-hover: #33d9ff;
+
+  /* ── Violet (secondary accent) ── */
+  --violet:     #7c6ef5;
+  --violet-bg:  rgba(124,110,245,0.12);
+
+  /* ── Status: Active / In-Flight ── */
+  --status-active:    #00ccf5;
+  --status-active-bg: rgba(0,204,245,0.14);
+  --status-active-glow: 0 0 10px rgba(0,204,245,0.45);
+
+  /* ── Status: Scheduled ── */
+  --status-scheduled:    #3b80f0;
+  --status-scheduled-bg: rgba(59,128,240,0.14);
+
+  /* ── Status: Delayed / Warning ── */
+  --status-delayed:    #e8920a;
+  --status-delayed-bg: rgba(232,146,10,0.16);
+  --status-delayed-glow: 0 0 8px rgba(232,146,10,0.35);
+
+  /* ── Status: Completed / Muted ── */
+  --status-completed:        #111825;
+  --status-completed-border: rgba(255,255,255,0.09);
+  --status-completed-text:   #4a5a70;
+
+  /* ── Status: Critical / AOG ── */
+  --status-critical:    #d44444;
+  --status-critical-bg: rgba(212,68,68,0.16);
+
+  /* ── Maintenance ── */
+  --mx-scheduled:    #6655d4;
+  --mx-scheduled-bg: rgba(102,85,212,0.18);
+  --mx-unscheduled:    #d44444;
+  --mx-unscheduled-bg: rgba(212,68,68,0.16);
+
+  /* ── AI Layer ── */
+  --ai-bg:     rgba(0,204,245,0.04);
+  --ai-border: rgba(0,204,245,0.22);
+  --ai-conflict: #f06060;
+  --ai-delay:    #e8920a;
+  --ai-optimize: #50d090;
+
+  /* ── Grid / Gantt ── */
+  --grid-major:  rgba(255,255,255,0.055);
+  --grid-minor:  rgba(255,255,255,0.022);
+  --now-line:    #00ccf5;
+  --lane-alt:    rgba(255,255,255,0.013);
+  --row-hover:   rgba(255,255,255,0.022);
+
+  /* ── Shadows ── */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,0.6);
+  --shadow-panel: 0 20px 60px rgba(0,0,0,0.7);
+
+  /* ── Radius ── */
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
+  /* ── Spacing ── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10:40px;
+  --space-12:48px;
+  --space-16:64px;
+
+  /* ── Transitions ── */
+  --transition-fast:   0.1s ease;
+  --transition-normal: 0.18s ease;
+  --transition-slow:   0.3s ease;
+}
+
+/* ═══════════════════════════════════════════════════
+   COLOR SYSTEM — LIGHT MODE
+   ═══════════════════════════════════════════════════ */
+[data-theme="light"] {
+  --bg:        #edf1f7;
+  --surface:   #ffffff;
+  --surface-2: #f4f7fb;
+  --surface-3: #eef2f8;
+
+  --border:      rgba(0,0,0,0.07);
+  --border-mid:  rgba(0,0,0,0.11);
+  --border-hi:   rgba(0,0,0,0.22);
+
+  --fg:     #0c1628;
+  --fg-mid: #566880;
+  --fg-dim: #a0b0c4;
+
+  --accent:       #0070cc;
+  --accent-bg:    rgba(0,112,204,0.09);
+  --accent-glow:  0 0 8px rgba(0,112,204,0.28);
+  --accent-hover: #0088ee;
+
+  --violet:    #5540cc;
+  --violet-bg: rgba(85,64,204,0.09);
+
+  --status-active:       #0070cc;
+  --status-active-bg:    rgba(0,112,204,0.10);
+  --status-active-glow:  0 0 7px rgba(0,112,204,0.30);
+  --status-scheduled:    #1a5fd6;
+  --status-scheduled-bg: rgba(26,95,214,0.10);
+  --status-delayed:      #b06000;
+  --status-delayed-bg:   rgba(176,96,0,0.10);
+  --status-delayed-glow: 0 0 6px rgba(176,96,0,0.25);
+  --status-completed:        #e8ecf4;
+  --status-completed-border: rgba(0,0,0,0.10);
+  --status-completed-text:   #8090a8;
+  --status-critical:    #cc3333;
+  --status-critical-bg: rgba(204,51,51,0.09);
+
+  --mx-scheduled:      #5540cc;
+  --mx-scheduled-bg:   rgba(85,64,204,0.09);
+  --mx-unscheduled:    #cc3333;
+  --mx-unscheduled-bg: rgba(204,51,51,0.09);
+
+  --ai-bg:     rgba(0,112,204,0.04);
+  --ai-border: rgba(0,112,204,0.20);
+  --ai-conflict: #d44444;
+  --ai-delay:    #b06000;
+  --ai-optimize: #207850;
+
+  --grid-major:  rgba(0,0,0,0.07);
+  --grid-minor:  rgba(0,0,0,0.03);
+  --now-line:    #0070cc;
+  --lane-alt:    rgba(0,0,0,0.018);
+  --row-hover:   rgba(0,0,0,0.025);
+
+  --shadow-sm:    0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md:    0 4px 16px rgba(0,0,0,0.12);
+  --shadow-lg:    0 12px 40px rgba(0,0,0,0.15);
+  --shadow-panel: 0 20px 60px rgba(0,0,0,0.18);
+}
+
+/* ═══════════════════════════════════════════════════
+   UTILITY CLASSES
+   ═══════════════════════════════════════════════════ */
+
+/* Typography */
+.p-h1  { font-size:var(--h1-size); font-weight:var(--h1-weight); letter-spacing:var(--h1-ls); line-height:var(--lh-tight); }
+.p-h2  { font-size:var(--h2-size); font-weight:var(--h2-weight); letter-spacing:var(--h2-ls); line-height:var(--lh-tight); }
+.p-h3  { font-size:var(--h3-size); font-weight:var(--h3-weight); letter-spacing:var(--h3-ls); line-height:var(--lh-snug);  }
+.p-h4  { font-size:var(--h4-size); font-weight:var(--h4-weight); letter-spacing:var(--h4-ls); line-height:var(--lh-snug);  }
+.p-body    { font-size:var(--body-size); font-weight:var(--body-weight); line-height:var(--body-lh); }
+.p-body-sm { font-size:var(--body-sm-size); line-height:var(--lh-normal); }
+.p-label   { font-size:var(--label-size); font-weight:var(--label-weight); letter-spacing:var(--label-ls); text-transform:uppercase; }
+.p-data    { font-family:var(--font-mono); font-size:var(--data-size); font-weight:var(--data-weight); letter-spacing:var(--data-ls); }
+.p-tail    { font-family:var(--tail-font); font-size:var(--tail-size); font-weight:var(--tail-weight); letter-spacing:var(--tail-ls); }
+.p-time    { font-family:var(--time-font); font-size:var(--time-size); font-weight:var(--time-weight); }
+
+/* Color utilities */
+.p-fg     { color: var(--fg); }
+.p-fg-mid { color: var(--fg-mid); }
+.p-fg-dim { color: var(--fg-dim); }
+.p-accent { color: var(--accent); }
+.p-active { color: var(--status-active); }
+.p-delayed{ color: var(--status-delayed); }
+
+/* Surface utilities */
+.p-surface   { background: var(--surface); }
+.p-surface-2 { background: var(--surface-2); }
+.p-surface-3 { background: var(--surface-3); }
+
+/* Border utilities */
+.p-border     { border: 1px solid var(--border); }
+.p-border-mid { border: 1px solid var(--border-mid); }
+
+/* Radius */
+.p-rounded-sm { border-radius: var(--radius-sm); }
+.p-rounded-md { border-radius: var(--radius-md); }
+.p-rounded-lg { border-radius: var(--radius-lg); }
