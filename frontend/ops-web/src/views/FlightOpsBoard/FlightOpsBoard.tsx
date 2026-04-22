@@ -20,6 +20,48 @@ import type { Alert } from '../../types/alert';
 const get = <T,>(url: string) => fetch(url).then<T>((r) => r.json());
 const columnHelper = createColumnHelper<Flight>();
 
+function getHeaderClass(columnId: string) {
+  switch (columnId) {
+    case 'alerts':
+      return 'flight-board-th table-cell-alert is-center';
+    case 'flight_number':
+      return 'flight-board-th table-cell-flight';
+    case 'origin':
+    case 'destination':
+      return 'flight-board-th is-center';
+    case 'scheduled_departure_utc':
+    case 'estimated_departure_utc':
+    case 'status':
+    case 'crew_count':
+      return 'flight-board-th is-center';
+    case 'aircraft_id':
+      return 'flight-board-th is-center';
+    default:
+      return 'flight-board-th';
+  }
+}
+
+function getCellClass(columnId: string) {
+  switch (columnId) {
+    case 'alerts':
+      return 'flight-board-td table-cell-alert is-center';
+    case 'flight_number':
+      return 'flight-board-td table-cell-flight';
+    case 'origin':
+    case 'destination':
+      return 'flight-board-td is-center';
+    case 'scheduled_departure_utc':
+    case 'estimated_departure_utc':
+    case 'status':
+    case 'crew_count':
+      return 'flight-board-td is-center';
+    case 'aircraft_id':
+      return 'flight-board-td is-center';
+    default:
+      return 'flight-board-td';
+  }
+}
+
 export default function FlightOpsBoard() {
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const selectedFlightId = useOpsStore((s) => s.selectedFlightId);
@@ -92,13 +134,13 @@ export default function FlightOpsBoard() {
       }),
       columnHelper.accessor('flight_number', {
         header: 'Flight',
-        cell: (info) => <span className="text-main">{info.getValue()}</span>,
+        cell: (info) => <span className="table-flight-number">{info.getValue()}</span>,
       }),
-      columnHelper.accessor('origin', { header: 'Org', size: 70 }),
-      columnHelper.accessor('destination', { header: 'Dest', size: 70 }),
+      columnHelper.accessor('origin', { header: 'Org', size: 72 }),
+      columnHelper.accessor('destination', { header: 'Dest', size: 72 }),
       columnHelper.accessor('scheduled_departure_utc', {
         header: 'STD',
-        cell: (info) => info.getValue()?.slice(11, 16) + 'Z',
+        cell: (info) => <span className="table-time">{info.getValue()?.slice(11, 16)}Z</span>,
       }),
       columnHelper.accessor('estimated_departure_utc', {
         header: 'ETD',
@@ -106,7 +148,7 @@ export default function FlightOpsBoard() {
           const val = info.getValue();
           const std = info.row.original.scheduled_departure_utc;
           const isDelayed = val !== std;
-          return <span className={isDelayed ? 'text-highlight' : ''}>{val?.slice(11, 16) + 'Z'}</span>;
+          return <span className={isDelayed ? 'table-time table-time-delayed' : 'table-time'}>{val?.slice(11, 16)}Z</span>;
         },
       }),
       columnHelper.accessor('status', {
@@ -157,23 +199,28 @@ export default function FlightOpsBoard() {
           <button className={`toolbar-btn ${alertsOnly ? 'toolbar-btn-active' : ''}`} onClick={() => setAlertsOnly((prev) => !prev)} type="button">
             ALERTS ONLY
           </button>
-          <span className="badge badge-neutral">{filteredData.length} FLIGHTS</span>
+          <span className="badge badge-neutral board-metric">{filteredData.length} flights</span>
         </div>
       </div>
 
-      <div ref={tableContainerRef} className="tanstack-table-wrapper" style={{ height: 'calc(100vh - 220px)', overflow: 'auto' }}>
+      <div ref={tableContainerRef} className="tanstack-table-wrapper flight-board-table">
         <table className="data-table">
-          <thead style={{ position: 'sticky', top: 0, zIndex: 1, backgroundColor: 'var(--bg-surface)' }}>
+          <thead className="flight-board-head">
             {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id}>
+              <tr key={headerGroup.id} className="flight-board-head-row">
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
+                    className={getHeaderClass(header.column.id)}
                     style={{ width: header.getSize(), cursor: header.column.getCanSort() ? 'pointer' : 'default' }}
                     onClick={header.column.getToggleSortingHandler()}
                   >
-                    {flexRender(header.column.columnDef.header, header.getContext())}
-                    {header.column.getIsSorted() === 'asc' ? ' ▴' : header.column.getIsSorted() === 'desc' ? ' ▾' : ''}
+                    <span className="flight-board-th-label">
+                      {flexRender(header.column.columnDef.header, header.getContext())}
+                      <span className="flight-board-sort-indicator">
+                        {header.column.getIsSorted() === 'asc' ? '^' : header.column.getIsSorted() === 'desc' ? 'v' : ''}
+                      </span>
+                    </span>
                   </th>
                 ))}
               </tr>
@@ -186,7 +233,7 @@ export default function FlightOpsBoard() {
               return (
                 <tr
                   key={row.id}
-                  className={`data-table-row ${isSelected ? 'selected' : ''}`}
+                  className={`data-table-row flight-board-row ${isSelected ? 'selected' : ''}`}
                   onClick={() => setSelectedFlightId(row.original.id)}
                   style={{
                     position: 'absolute',
@@ -194,12 +241,14 @@ export default function FlightOpsBoard() {
                     transform: `translateY(${virtualRow.start}px)`,
                     width: '100%',
                     height: '48px',
-                    display: 'flex',
-                    alignItems: 'center',
                   }}
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <td key={cell.id} style={{ width: cell.column.getSize(), display: 'flex', alignItems: 'center' }}>
+                    <td
+                      key={cell.id}
+                      className={getCellClass(cell.column.id)}
+                      style={{ width: cell.column.getSize() }}
+                    >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
                   ))}

@@ -299,94 +299,111 @@ export default function AircraftGantt() {
         </div>
 
         <div className="toolbar gantt-toolbar">
-          <div className="date-range-controls">
-            <label className="date-range-field">
-              <span>Start</span>
-              <input
-                type="date"
-                className="form-input"
-                value={rangeStart}
-                onChange={(e) => {
-                  setRangeTouched(true);
-                  setRangeStart(e.target.value);
-                }}
-              />
-            </label>
-            <label className="date-range-field">
-              <span>End</span>
-              <input
-                type="date"
-                className="form-input"
-                value={rangeEnd}
-                onChange={(e) => {
-                  setRangeTouched(true);
-                  setRangeEnd(e.target.value);
-                }}
-              />
-            </label>
-            <button
-              className="toolbar-btn"
-              type="button"
-              onClick={() => {
-                setRangeTouched(true);
-                const start = toUtcDateInputValue(todayUtc);
-                const end = toUtcDateInputValue(addUtcDays(todayUtc, 2));
-                setRangeStart(start);
-                setRangeEnd(end);
-              }}
-            >
-              3D
-            </button>
-            <button
-              className="toolbar-btn"
-              type="button"
-              onClick={() => {
-                setRangeTouched(true);
-                const start = toUtcDateInputValue(todayUtc);
-                const end = toUtcDateInputValue(addUtcDays(todayUtc, 6));
-                setRangeStart(start);
-                setRangeEnd(end);
-              }}
-            >
-              7D
-            </button>
-            <button className="toolbar-btn" type="button" onClick={fitAllFlights}>
-              FIT ALL
-            </button>
+          <div className="gantt-toolbar-section">
+            <span className="gantt-toolbar-label">Timeline range</span>
+            <div className="gantt-toolbar-card">
+              <div className="date-range-controls">
+                <label className="date-range-field">
+                  <span>Start</span>
+                  <input
+                    type="date"
+                    className="form-input gantt-date-input"
+                    value={rangeStart}
+                    onChange={(e) => {
+                      setRangeTouched(true);
+                      setRangeStart(e.target.value);
+                    }}
+                  />
+                </label>
+                <label className="date-range-field">
+                  <span>End</span>
+                  <input
+                    type="date"
+                    className="form-input gantt-date-input"
+                    value={rangeEnd}
+                    onChange={(e) => {
+                      setRangeTouched(true);
+                      setRangeEnd(e.target.value);
+                    }}
+                  />
+                </label>
+              </div>
+
+              <div className="gantt-chip-group" role="group" aria-label="Quick date ranges">
+                <button
+                  className="toolbar-btn gantt-chip"
+                  type="button"
+                  onClick={() => {
+                    setRangeTouched(true);
+                    const start = toUtcDateInputValue(todayUtc);
+                    const end = toUtcDateInputValue(addUtcDays(todayUtc, 2));
+                    setRangeStart(start);
+                    setRangeEnd(end);
+                  }}
+                >
+                  3D
+                </button>
+                <button
+                  className="toolbar-btn gantt-chip"
+                  type="button"
+                  onClick={() => {
+                    setRangeTouched(true);
+                    const start = toUtcDateInputValue(todayUtc);
+                    const end = toUtcDateInputValue(addUtcDays(todayUtc, 6));
+                    setRangeStart(start);
+                    setRangeEnd(end);
+                  }}
+                >
+                  7D
+                </button>
+                <button className="toolbar-btn gantt-chip" type="button" onClick={fitAllFlights}>
+                  Fit all
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div className="zoom-controls">
-            <button
-              className="toolbar-btn"
-              type="button"
-              onClick={() => setZoom((z) => Math.max(0.25, Math.round((z - 0.25) * 4) / 4))}
-            >
-              −
-            </button>
-            <input
-              className="zoom-slider"
-              type="range"
-              min="0.25"
-              max="8"
-              step="0.25"
-              value={zoom}
-              onChange={(e) => setZoom(parseFloat(e.target.value))}
-              aria-label="Zoom level"
-            />
-            <span className="zoom-value">{Math.round(zoom * 100)}%</span>
-            <button
-              className="toolbar-btn"
-              type="button"
-              onClick={() => setZoom((z) => Math.min(8, Math.round((z + 0.25) * 4) / 4))}
-            >
-              +
-            </button>
-            <button className="toolbar-btn" type="button" onClick={() => setZoom(1.0)}>
-              Reset
-            </button>
+          <div className="gantt-toolbar-section gantt-toolbar-section-compact">
+            <span className="gantt-toolbar-label">Zoom</span>
+            <div className="gantt-toolbar-card gantt-toolbar-card-compact">
+              <div className="zoom-controls">
+                <button
+                  className="toolbar-btn gantt-zoom-btn"
+                  type="button"
+                  onClick={() => setZoom((z) => Math.max(0.25, Math.round((z - 0.25) * 4) / 4))}
+                  aria-label="Zoom out"
+                >
+                  -
+                </button>
+                <div className="gantt-zoom-slider-wrap">
+                  <input
+                    className="zoom-slider"
+                    type="range"
+                    min="0.25"
+                    max="8"
+                    step="0.25"
+                    value={zoom}
+                    onChange={(e) => setZoom(parseFloat(e.target.value))}
+                    aria-label="Zoom level"
+                  />
+                </div>
+                <span className="zoom-value">{Math.round(zoom * 100)}%</span>
+                <button
+                  className="toolbar-btn gantt-zoom-btn"
+                  type="button"
+                  onClick={() => setZoom((z) => Math.min(8, Math.round((z + 0.25) * 4) / 4))}
+                  aria-label="Zoom in"
+                >
+                  +
+                </button>
+                <button className="toolbar-btn gantt-chip" type="button" onClick={() => setZoom(1.0)}>
+                  Reset
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div className="view-header-meta">
+          <div className="view-header-meta gantt-meta">
             <span className="badge badge-blue">{aircraftQuery.data?.length ?? 0} Aircraft</span>
           </div>
         </div>
