@@ -31,7 +31,7 @@ export default function FlightDetailPanel() {
   if (!selectedFlightId) return null;
 
   return (
-    <div className={`detail-panel ${selectedFlightId ? 'open' : ''}`}>
+    <div className={`detail-panel flight-detail-panel ${selectedFlightId ? 'open' : ''}`}>
       <div className="detail-panel-header flight-detail-header">
         <div className="flight-detail-header-copy">
           <div className="flight-detail-eyebrow">Flight Detail</div>
@@ -49,7 +49,7 @@ export default function FlightDetailPanel() {
       <div className="flight-detail-hero">
         <div className="flight-detail-summary">
           <div className="flight-detail-summary-label">Status</div>
-          <span className={`status-pill status-${flight?.status.toLowerCase()}`}>{flight?.status}</span>
+          <span className={`status-pill status-${flight?.status ? flight.status.toLowerCase() : 'muted'}`}>{flight?.status ?? '...'}</span>
         </div>
         <div className="flight-detail-summary">
           <div className="flight-detail-summary-label">Release</div>
@@ -130,7 +130,7 @@ export default function FlightDetailPanel() {
           </section>
 
           <div className="panel-actions flight-detail-actions">
-            <button className="btn btn-primary" onClick={() => release.mutate()} disabled={release.isPending || flight?.status === 'RELEASED'} type="button">
+            <button className="btn btn-primary" onClick={() => release.mutate()} disabled={release.isPending || !flight || flight.status === 'RELEASED'} type="button">
               RELEASE FLIGHT
             </button>
             <button className="btn btn-ghost" type="button">

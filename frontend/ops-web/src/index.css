@@ -1557,6 +1557,168 @@ a:focus-visible {
   letter-spacing: 0.06em;
 }
 
+.flight-detail-panel {
+  background: #ffffff;
+  border-left: 1px solid #dde2ea;
+  color: #1a2437;
+  box-shadow: 0 24px 60px rgba(16, 24, 40, 0.12);
+}
+
+.flight-detail-panel .detail-panel-header,
+.flight-detail-panel .flight-detail-hero,
+.flight-detail-panel .flight-detail-section,
+.flight-detail-panel .flight-detail-card,
+.flight-detail-panel .flight-detail-resource,
+.flight-detail-panel .flight-detail-alert,
+.flight-detail-panel .flight-detail-insight {
+  border-color: #dde2ea;
+}
+
+.flight-detail-panel .detail-panel-header {
+  padding: 28px 24px 18px;
+}
+
+.flight-detail-panel .flight-detail-header {
+  padding-bottom: 18px;
+}
+
+.flight-detail-panel .flight-detail-eyebrow,
+.flight-detail-panel .section-title,
+.flight-detail-panel .flight-detail-summary-label,
+.flight-detail-panel .flight-detail-card-label,
+.flight-detail-panel .flight-detail-resource-label,
+.flight-detail-panel .flight-detail-insight-title {
+  color: #5c6d87;
+}
+
+.flight-detail-panel .section-title {
+  color: #2f6fe4;
+  margin-bottom: 14px;
+}
+
+.flight-detail-panel .flight-detail-title {
+  font-size: 41px;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: #142038;
+  font-weight: 800;
+}
+
+.flight-detail-panel .flight-detail-route {
+  font-size: 19px;
+  line-height: 1.15;
+  color: #66758d;
+}
+
+.flight-detail-panel .flight-detail-close {
+  width: 34px;
+  height: 34px;
+  border-color: #d7dce4;
+  color: #6c7a91;
+}
+
+.flight-detail-panel .flight-detail-hero {
+  padding: 24px 24px 22px;
+  gap: 18px;
+  background: transparent;
+}
+
+.flight-detail-panel .flight-detail-summary {
+  gap: 8px;
+}
+
+.flight-detail-panel .flight-detail-summary-value {
+  font-size: 18px;
+  color: #111827;
+  font-weight: 700;
+}
+
+.flight-detail-panel .status-pill {
+  width: fit-content;
+  min-width: 128px;
+  justify-content: center;
+  padding: 6px 12px;
+  background: rgba(79, 201, 133, 0.12);
+  border-color: rgba(79, 201, 133, 0.24);
+  color: #8cd79b;
+  box-shadow: none;
+}
+
+.flight-detail-panel .status-released {
+  background: rgba(79, 201, 133, 0.12);
+  border-color: rgba(79, 201, 133, 0.24);
+  color: #8cd79b;
+}
+
+.flight-detail-panel .status-muted {
+  background: rgba(96, 112, 136, 0.08);
+  border-color: rgba(96, 112, 136, 0.16);
+  color: #6f7f96;
+}
+
+.flight-detail-panel .panel-content {
+  padding: 18px 24px 24px;
+}
+
+.flight-detail-panel .flight-detail-section {
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+}
+
+.flight-detail-panel .flight-detail-grid {
+  gap: 12px;
+}
+
+.flight-detail-panel .flight-detail-card {
+  border-radius: 16px;
+  padding: 13px 14px 12px;
+  background: #fff;
+  box-shadow: none;
+  min-height: 74px;
+}
+
+.flight-detail-panel .flight-detail-card-value {
+  font-size: 18px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #111827;
+}
+
+.flight-detail-panel .flight-detail-accent {
+  color: #2f6fe4;
+}
+
+.flight-detail-panel .flight-detail-resource-list {
+  gap: 12px;
+}
+
+.flight-detail-panel .flight-detail-resource {
+  border-radius: 16px;
+  padding: 12px 14px;
+  min-height: 60px;
+  background: #fff;
+}
+
+.flight-detail-panel .flight-detail-resource-value {
+  font-size: 14px;
+  color: #111827;
+}
+
+.flight-detail-panel .flight-detail-insight {
+  border-radius: 16px;
+  padding: 14px 14px 13px;
+  background: #fff;
+}
+
+.flight-detail-panel .flight-detail-insight-title {
+  color: #2f6fe4;
+}
+
+.flight-detail-panel .flight-detail-alert {
+  border-radius: 16px;
+  background: #fff;
+}
+
 .status-grid,
 .time-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
