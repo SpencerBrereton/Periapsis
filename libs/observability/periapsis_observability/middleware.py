@@ -29,12 +29,10 @@ from __future__ import annotations
 import uuid
 
 from fastapi import FastAPI
-from fastapi.routing import APIRoute
 from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.requests import Request
 from starlette.responses import Response
-from starlette.routing import Route
 
 from .context import set_correlation_id
 from .metrics import MetricsMiddleware, metrics_endpoint
@@ -53,9 +51,7 @@ class CorrelationMiddleware(BaseHTTPMiddleware):
     - Adds the header to every outgoing response so callers can correlate logs.
     """
 
-    async def dispatch(
-        self, request: Request, call_next: RequestResponseEndpoint
-    ) -> Response:
+    async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
         cid = request.headers.get(CORRELATION_ID_HEADER) or str(uuid.uuid4())
         set_correlation_id(cid)
 
