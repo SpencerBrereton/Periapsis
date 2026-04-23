@@ -152,7 +152,8 @@ export default function CrewTimeline() {
             {/* Limit Bar */}
             <div className="limit-bar" data-testid="limit-bar">
               {Object.entries(member.limits).map(([key, limit]) => {
-                const actual = (member.actuals as any)[key];
+                const typedKey = key as keyof CrewMember['limits'];
+                const actual = member.actuals[typedKey];
                 const pct = (actual / limit) * 100;
                 let status = '';
                 if (pct >= 95) status = 'limit-red';
@@ -244,7 +245,8 @@ export default function CrewTimeline() {
             <div className="detail-section">
               <div className="detail-label">Duty Limts & Actuals</div>
               {Object.entries(selectedCrew.limits).map(([key, limit]) => {
-                const actual = (selectedCrew.actuals as any)[key];
+                const typedKey = key as keyof CrewMember['limits'];
+                const actual = selectedCrew.actuals[typedKey];
                 const pct = (actual / limit) * 100;
                 let status = '';
                 if (pct >= 95) status = 'risk-red';

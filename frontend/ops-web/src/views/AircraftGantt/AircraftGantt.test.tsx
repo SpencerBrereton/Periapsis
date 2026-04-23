@@ -22,18 +22,22 @@ const createTestQueryClient = () => new QueryClient({
 describe('AircraftGantt', () => {
   const setSelectedFlightId = vi.fn();
   let queryClient: QueryClient;
+  const useWebSocketMock = vi.mocked(useWebSocket);
+  const useOpsStoreMock = vi.mocked(useOpsStore);
 
   beforeEach(() => {
     vi.clearAllMocks();
     queryClient = createTestQueryClient();
 
     // Default mock implementations
-    (useWebSocket as any).mockReturnValue({
+    useWebSocketMock.mockReturnValue({
+      status: 'CONNECTED',
       lastMessage: null,
       subscribe: vi.fn(),
+      isMock: true,
     });
 
-    (useOpsStore as any).mockImplementation((selector: any) => {
+    useOpsStoreMock.mockImplementation((selector) => {
       const state = {
         selectedFlightId: null,
         setSelectedFlightId,
@@ -92,13 +96,15 @@ describe('AircraftGantt', () => {
     const initialLeft = parseFloat(barInitial.style.left);
 
     // Simulate WS update: Change flt-001 to start at 06:30 instead of 06:00
-    (useWebSocket as any).mockReturnValue({
+    useWebSocketMock.mockReturnValue({
+      status: 'CONNECTED',
       lastMessage: {
         type: 'ENTITY_UPDATE',
         entity_type: 'flight',
         payload: { id: 'flt-001', actual_out: '2026-04-21T06:30:00Z' }
       },
       subscribe: vi.fn(),
+      isMock: true,
     });
 
     rerender(

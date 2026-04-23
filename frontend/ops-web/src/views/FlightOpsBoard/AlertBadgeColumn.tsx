@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import type { Alert, AlertSeverity } from '../../types/alert';
 
 const SEV_SCORE: Record<AlertSeverity, number> = {
@@ -18,17 +17,14 @@ const SEV_COLOR: Record<AlertSeverity, string> = {
 export default function AlertBadgeColumn({ alerts }: { alerts?: Alert[] }) {
   if (!alerts || alerts.length === 0) return null;
 
-  const highestSeverity = useMemo(() => {
-    let top: AlertSeverity = 'LOW';
-    let max = 0;
-    for (const a of alerts) {
-      if (SEV_SCORE[a.severity] > max) {
-        max = SEV_SCORE[a.severity];
-        top = a.severity;
-      }
+  let highestSeverity: AlertSeverity = 'LOW';
+  let max = 0;
+  for (const alert of alerts) {
+    if (SEV_SCORE[alert.severity] > max) {
+      max = SEV_SCORE[alert.severity];
+      highestSeverity = alert.severity;
     }
-    return top;
-  }, [alerts]);
+  }
 
   return (
     <div 

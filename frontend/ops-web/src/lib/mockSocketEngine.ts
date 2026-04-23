@@ -1,12 +1,16 @@
 import flightsFixture from '../mocks/fixtures/flights.json';
 import type { Flight } from '../types/flight';
 
+type FlightUpdatePayload = Partial<Flight> & { id: string };
+
+type AlertCountPayload = { count: number };
+
 export type SocketMessage = {
   type: string;
   entity_type?: string;
   entity_id?: string;
   timestamp?: string;
-  payload: any;
+  payload: FlightUpdatePayload | AlertCountPayload | Record<string, unknown>;
 };
 
 type MessageCallback = (msg: SocketMessage) => void;
@@ -16,7 +20,7 @@ type MessageCallback = (msg: SocketMessage) => void;
  * A browser-native simulated WebSocket server.
  */
 class MockSocketEngine {
-  private intervalId: any = null;
+  private intervalId: ReturnType<typeof setInterval> | null = null;
   private listeners: Set<MessageCallback> = new Set();
   private subscriptions: Set<string> = new Set();
 
@@ -52,7 +56,7 @@ class MockSocketEngine {
     const randomFlight = flights[Math.floor(Math.random() * flights.length)];
     
     const updateType = Math.random() > 0.5 ? 'STATE_CHANGE' : 'TIME_UPDATE';
-    let payload: Partial<Flight> = { id: randomFlight.id };
+    const payload: FlightUpdatePayload = { id: randomFlight.id };
     
     if (updateType === 'STATE_CHANGE') {
       const states: Flight['status'][] = ['SCHEDULED', 'FILED', 'RELEASED', 'DELAYED', 'DEPARTED', 'AIRBORNE', 'LANDED', 'ARRIVED'];
@@ -82,7 +86,7 @@ class MockSocketEngine {
     this.listeners.forEach(cb => cb(message));
     
     if (Math.random() > 0.7) {
-      this.listeners.forEach(cb => cb({
+      this.listeners.forEach((cb) => cb({
         type: 'ALERT_COUNT_UPDATE',
         payload: { count: Math.floor(Math.random() * 10) }
       }));

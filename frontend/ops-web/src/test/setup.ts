@@ -19,26 +19,41 @@ class MockResizeObserver {
   observe(element: HTMLElement) {
     // Initial trigger to simulate size discovery
     setTimeout(() => {
-      this.callback([{
+      const entry = {
         target: element,
-        contentRect: { width: 1200, height: 800, top: 0, left: 0, bottom: 800, right: 1200, x: 0, y: 0, toJSON: () => { } },
-        borderBoxSize: [], contentBoxSize: [], devicePixelContentBoxSize: []
-      } as any], this);
+        contentRect: {
+          width: 1200,
+          height: 800,
+          top: 0,
+          left: 0,
+          bottom: 800,
+          right: 1200,
+          x: 0,
+          y: 0,
+          toJSON: () => {},
+        },
+        borderBoxSize: [] as ResizeObserverSize[],
+        contentBoxSize: [] as ResizeObserverSize[],
+        devicePixelContentBoxSize: [] as ResizeObserverSize[],
+      } satisfies ResizeObserverEntry;
+      this.callback([entry], this);
     }, 0);
   }
   unobserve() { }
   disconnect() { }
 }
-globalThis.ResizeObserver = MockResizeObserver as any;
+globalThis.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver;
 
 // Mock Worker
-globalThis.Worker = class {
-  onmessage: ((ev: MessageEvent) => any) | null = null;
-  onmessageerror: ((ev: MessageEvent) => any) | null = null;
+class MockWorker {
+  onmessage: Worker['onmessage'] = null;
+  onmessageerror: Worker['onmessageerror'] = null;
+  onerror: Worker['onerror'] = null;
   postMessage = vi.fn();
   terminate = vi.fn();
   addEventListener = vi.fn();
   removeEventListener = vi.fn();
-  dispatchEvent = vi.fn();
-  onerror: ((ev: ErrorEvent) => any) | null = null;
-} as any;
+  dispatchEvent = vi.fn(() => true);
+}
+
+globalThis.Worker = MockWorker as unknown as typeof Worker;

@@ -85,10 +85,9 @@ export default function AircraftGantt() {
   const [legalityPreview, setLegalityPreview] = useState<LegalityResult | null>(null);
   const workerPool = useMemo(() => getPool('/src/workers/legalityWorker.ts'), []);
 
-  useEffect(() => {
-    if (rangeTouched) return;
+  const autoRange = useMemo(() => {
     const flights = flightsQuery.data ?? [];
-    if (flights.length === 0) return;
+    if (flights.length === 0) return null;
 
     const starts = flights
       .map((f) => new Date(f.actual_out || f.scheduled_departure_utc).getTime())
@@ -97,18 +96,18 @@ export default function AircraftGantt() {
       .map((f) => new Date(f.actual_in || f.scheduled_arrival_utc).getTime())
       .filter((ms) => Number.isFinite(ms));
 
-    if (starts.length === 0 || ends.length === 0) return;
+    if (starts.length === 0 || ends.length === 0) return null;
 
     const earliest = new Date(Math.min(...starts));
     const latest = new Date(Math.max(...ends));
-    const nextStart = toUtcDateInputValue(startOfDay(earliest));
-    const nextEnd = toUtcDateInputValue(startOfDay(latest));
+    return {
+      start: toUtcDateInputValue(startOfDay(earliest)),
+      end: toUtcDateInputValue(startOfDay(latest)),
+    };
+  }, [flightsQuery.data]);
 
-    if (rangeStart === nextStart && rangeEnd === nextEnd) return;
-
-    setRangeStart(nextStart);
-    setRangeEnd(nextEnd);
-  }, [flightsQuery.data, rangeEnd, rangeStart, rangeTouched]);
+  const displayRangeStart = !rangeTouched && autoRange ? autoRange.start : rangeStart;
+  const displayRangeEnd = !rangeTouched && autoRange ? autoRange.end : rangeEnd;
 
   const handleDragOver = async (e: React.DragEvent, f: Flight) => {
     e.preventDefault();
@@ -168,7 +167,7 @@ export default function AircraftGantt() {
 
   useEffect(() => {
     if (lastMessage?.type === 'ENTITY_UPDATE' && lastMessage.entity_type === 'flight') {
-      const updatedFlight = lastMessage.payload;
+      const updatedFlight = lastMessage.payload as Partial<Flight> & { id: string };
       queryClient.setQueryData(['flights'], (old: Flight[] | undefined) => {
         if (!old) return old;
         return old.map((f) => (f.id === updatedFlight.id ? { ...f, ...updatedFlight } : f));
@@ -177,8 +176,8 @@ export default function AircraftGantt() {
   }, [lastMessage, queryClient]);
 
   const normalizedRange = useMemo(() => {
-    const start = fromUtcDateInputValue(rangeStart);
-    const end = fromUtcDateInputValue(rangeEnd);
+    const start = fromUtcDateInputValue(displayRangeStart);
+    const end = fromUtcDateInputValue(displayRangeEnd);
 
     if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
       return { start: todayUtc, end: endOfDay(todayUtc) };
@@ -189,7 +188,7 @@ export default function AircraftGantt() {
     }
 
     return { start: startOfDay(end), end: endOfDay(start) };
-  }, [rangeStart, rangeEnd, todayUtc]);
+  }, [displayRangeStart, displayRangeEnd, todayUtc]);
 
   const timelineStart = normalizedRange.start;
   const timelineEnd = normalizedRange.end;

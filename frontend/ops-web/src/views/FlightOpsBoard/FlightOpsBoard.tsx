@@ -85,7 +85,7 @@ export default function FlightOpsBoard() {
 
   useEffect(() => {
     if (lastMessage?.type === 'ENTITY_UPDATE' && lastMessage.entity_type === 'flight') {
-      const update = lastMessage.payload;
+      const update = lastMessage.payload as Partial<Flight> & { id: string };
       setRowData((prev) => prev.map((f) => (f.id === update.id ? { ...f, ...update } : f)));
     }
   }, [lastMessage]);
@@ -166,6 +166,7 @@ export default function FlightOpsBoard() {
     return rowData.filter((f) => f.active_alerts && f.active_alerts.length > 0);
   }, [rowData, alertsOnly]);
 
+  // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data: filteredData,
     columns,

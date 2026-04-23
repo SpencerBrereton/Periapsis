@@ -1,3 +1,21 @@
+type GridRow = Record<string, unknown>;
+
+type SortDirection = 'asc' | 'desc';
+
+interface SortFilterOptions {
+  filters?: Record<string, string | number | boolean | null | undefined>;
+  sort?: {
+    column: string;
+    direction: SortDirection;
+  };
+}
+
+interface SortFilterTask {
+  type: 'SORT_FILTER';
+  data: GridRow[];
+  options: SortFilterOptions;
+}
+
 /**
  * gridWorker.ts
  * 
@@ -5,7 +23,7 @@
  * Prevents main thread jank when processing thousands of flight records.
  */
 
-self.onmessage = (ev: MessageEvent) => {
+self.onmessage = (ev: MessageEvent<SortFilterTask>) => {
   const { type, data, options } = ev.data;
 
   if (type === 'SORT_FILTER') {
@@ -14,10 +32,10 @@ self.onmessage = (ev: MessageEvent) => {
     // 1. Filtering
     if (options.filters) {
       const filters = options.filters; // { column: value }
-      result = result.filter((row: any) => {
+      result = result.filter((row) => {
         return Object.entries(filters).every(([col, val]) => {
           if (!val) return true;
-          const rowVal = String(row[col] || '').toLowerCase();
+          const rowVal = String(row[col] ?? '').toLowerCase();
           return rowVal.includes(String(val).toLowerCase());
         });
       });
@@ -28,7 +46,7 @@ self.onmessage = (ev: MessageEvent) => {
       const { column, direction } = options.sort;
       const dir = direction === 'desc' ? -1 : 1;
       
-      result.sort((a: any, b: any) => {
+      result.sort((a, b) => {
         const valA = a[column];
         const valB = b[column];
 

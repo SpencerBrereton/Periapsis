@@ -1,3 +1,5 @@
+import type { Alert } from './alert';
+
 export type FlightStatus =
   | 'SCHEDULED'
   | 'FILED'
@@ -43,5 +45,5 @@ export interface Flight {
 
   // UI enrichment
   crew_count?: number;
-  active_alerts?: any[];
+  active_alerts?: Alert[];
 }

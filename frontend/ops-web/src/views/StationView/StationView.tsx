@@ -121,7 +121,7 @@ export default function StationView() {
   });
 
   const station = stationQuery.data ?? null;
-  const alerts = alertsQuery.data ?? [];
+  const alerts = useMemo(() => alertsQuery.data ?? [], [alertsQuery.data]);
   const selectedGate = station?.gates.find((g) => g.id === selectedGateId) ?? null;
 
   const pendingProposal =
@@ -206,6 +206,7 @@ export default function StationView() {
     [alerts]
   );
 
+  // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data: station?.gates ?? [],
     columns,

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useOpsStore } from '../../store/useOpsStore';
 import type { AgentState } from '../../types/agent';
@@ -28,22 +28,19 @@ export default function AgentConsole() {
   const [rejectCategory, setRejectCategory] = useState('');
   const [rejectNote, setRejectNote] = useState('');
 
-  const { data: agents, isLoading } = useQuery({
+  const { isLoading } = useQuery({
     queryKey: ['agents'],
     queryFn: () => fetch('/agents/v1/agents').then(r => r.json() as Promise<AgentState[]>),
-    refetchInterval: 10000 // Poll for state changes
+    refetchInterval: 10000, // Poll for state changes
+    onSuccess: (loadedAgents) => {
+      setAgentStates(loadedAgents);
+    },
   });
 
-  useEffect(() => {
-    if (agents) {
-      setAgentStates(agents);
-      if (!activeAgentId && agents.length > 0) {
-        setActiveAgentId(agents[0].id);
-      }
-    }
-  }, [agents, setAgentStates, activeAgentId]);
-
-  const activeAgent = agentStates.find(a => a.id === activeAgentId);
+  const activeAgent = useMemo(
+    () => agentStates.find((a) => a.id === activeAgentId) ?? agentStates[0] ?? null,
+    [agentStates, activeAgentId],
+  );
 
   const rejectMutation = useMutation({
     mutationFn: (data: { id: string; category: string; note: string }) => 
@@ -60,7 +57,7 @@ export default function AgentConsole() {
   });
 
   const modifyMutation = useMutation({
-    mutationFn: (data: { id: string; modified: any }) => 
+    mutationFn: (data: { id: string; modified: Record<string, unknown> }) =>
       fetch(`/agents/v1/proposals/${data.id}/modify`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -76,13 +73,17 @@ export default function AgentConsole() {
     return <div className="view-container">Loading agents...</div>;
   }
 
+  if (!activeAgent) {
+    return <div className="view-container">Loading agents...</div>;
+  }
+
   return (
     <div className="agent-console">
       <div className="agent-tabs">
-        {agentStates.map(agent => (
+        {agentStates.map((agent) => (
           <button 
             key={agent.id}
-            className={`agent-tab-btn ${activeAgentId === agent.id ? 'active' : ''}`}
+            className={`agent-tab-btn ${activeAgent.id === agent.id ? 'active' : ''}`}
             onClick={() => setActiveAgentId(agent.id)}
           >
             <span className={`agent-status-badge status-${agent.status.toLowerCase()}`} />
@@ -94,8 +95,7 @@ export default function AgentConsole() {
         ))}
       </div>
 
-      {activeAgent && (
-        <div className="agent-content">
+      <div className="agent-content">
           {/* LEFT PANEL */}
           <div className="agent-left-panel">
             <div className="panel-section-title">Current Objective</div>
@@ -154,8 +154,7 @@ export default function AgentConsole() {
               </ul>
             </div>
           </div>
-        </div>
-      )}
+      </div>
 
       {/* REJECT MODAL */}
       {rejectingProposalId && (

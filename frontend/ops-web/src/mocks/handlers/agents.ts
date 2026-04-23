@@ -2,7 +2,7 @@ import { http, HttpResponse, delay } from 'msw';
 import agentsFixture from '../fixtures/agents.json';
 import type { AgentState, ActivityEntry } from '../../types/agent';
 
-let agentStore: AgentState[] = [...(agentsFixture as AgentState[])].map(a => ({
+const agentStore: AgentState[] = [...(agentsFixture as AgentState[])].map(a => ({
   ...a,
   // Ensure all required fields from the updated type are present if missing in fixture
   current_task: a.current_task || undefined,
