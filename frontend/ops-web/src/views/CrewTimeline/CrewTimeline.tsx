@@ -1,6 +1,7 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo } from 'react';
+import type { DragEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import type { CrewMember, DutyBlock } from '../../types/crew';
+import type { CrewMember } from '../../types/crew';
 import './CrewTimeline.css';
 import { getPool } from '../../workers/workerPool';
 
@@ -48,7 +49,7 @@ export default function CrewTimeline() {
     return durationHrs * PIXELS_PER_HOUR;
   };
 
-  const handleDragOver = async (e: React.DragEvent, crewId: string) => {
+  const handleDragOver = async (e: DragEvent, crewId: string) => {
     e.preventDefault();
     if (draggedOverCrewId === crewId) return;
     
@@ -76,7 +77,7 @@ export default function CrewTimeline() {
     setLegalityPreview(null);
   };
 
-  const handleDrop = async (e: React.DragEvent, crewId: string) => {
+  const handleDrop = async (e: DragEvent, crewId: string) => {
     e.preventDefault();
     setDraggedOverCrewId(null);
     setLegalityPreview(null);

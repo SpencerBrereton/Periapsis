@@ -91,7 +91,7 @@ describe('AlertCenter Unit Tests', () => {
     const critCard = await screen.findByText('Crit Alert');
     fireEvent.click(critCard);
 
-    const critSnoozeBtn = screen.getByTitle('Critical/High alerts cannot be snoozed');
+    const critSnoozeBtn = screen.getByTitle('Critical and high alerts cannot be snoozed');
     expect(critSnoozeBtn).toBeDisabled();
 
     // Expand low alert
@@ -119,7 +119,7 @@ describe('AlertCenter Unit Tests', () => {
     render(<AlertCenter />, { wrapper });
 
     // Check for group header
-    const groupHeader = await screen.findByText('Related incidents (3)');
+    const groupHeader = await screen.findByText('RELATED INCIDENTS (3)');
     expect(groupHeader).toBeInTheDocument();
     expect(screen.getByText('rc-1')).toBeInTheDocument();
 

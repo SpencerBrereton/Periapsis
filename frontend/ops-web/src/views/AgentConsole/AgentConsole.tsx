@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useOpsStore } from '../../store/useOpsStore';
-import type { AgentState, AgentStatus, AuthorityMode } from '../../types/agent';
+import type { AgentState } from '../../types/agent';
 import { ProposalCard } from './ProposalCard';
 import { ActivityLog } from './ActivityLog';
 import { CommandInterface } from './CommandInterface';

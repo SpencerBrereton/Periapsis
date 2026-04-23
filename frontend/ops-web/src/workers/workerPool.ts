@@ -25,7 +25,7 @@ export interface WorkerResult<TResult = unknown> {
 interface PendingTask {
   message: WorkerTask;
   transferables: Transferable[];
-  resolve: (value: WorkerResult) => void;
+  resolve: (value: WorkerResult<unknown>) => void;
   reject: (reason: unknown) => void;
 }
 
@@ -54,8 +54,13 @@ export class WorkerPool {
     message: WorkerTask<TPayload>,
     transferables: Transferable[] = [],
   ): Promise<WorkerResult<TResult>> {
-    return new Promise((resolve, reject) => {
-      const task: PendingTask = { message, transferables, resolve, reject };
+    return new Promise<WorkerResult<TResult>>((resolve, reject) => {
+      const task: PendingTask = {
+        message,
+        transferables,
+        resolve: resolve as (value: WorkerResult<unknown>) => void,
+        reject,
+      };
       const freeWorker = this.workers.find((w) => !w.busy);
       if (freeWorker) {
         this.dispatch(freeWorker, task);
