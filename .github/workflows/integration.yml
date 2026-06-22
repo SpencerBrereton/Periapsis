@@ -55,7 +55,7 @@ jobs:
           NATS_URL: nats://periapsis_dev:dev_password@localhost:4222
 
       # ── Go integration tests ──────────────────────────────────────────────
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version: "1.22"
           cache: true
